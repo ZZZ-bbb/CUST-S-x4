@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="435pt" viewBox="0 0 518.740157 435" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 435 
+L 518.740157 435 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 14 87 
+L 504.740157 87 
+L 504.740157 68 
+L 14 68 
+z
+" style="fill: #122f45"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 14 104 
+L 504.740157 104 
+L 504.740157 87 
+L 14 87 
+z
+" style="fill: #d7e2e7"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 14 124 
+L 504.740157 124 
+L 504.740157 104 
+L 14 104 
+z
+" style="fill: #def2ec"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 14 144 
+L 504.740157 144 
+L 504.740157 124 
+L 14 124 
+z
+" style="fill: #f0f5f7"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 14 161 
+L 504.740157 161 
+L 504.740157 144 
+L 14 144 
+z
+" style="fill: #d7e2e7"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 14 201 
+L 504.740157 201 
+L 504.740157 181 
+L 14 181 
+z
+" style="fill: #f0f5f7"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 14 241 
+L 504.740157 241 
+L 504.740157 221 
+L 14 221 
+z
+" style="fill: #f0f5f7"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 14 261 
+L 504.740157 261 
+L 504.740157 241 
+L 14 241 
+z
+" style="fill: #def2ec"/>
+  </g>
+  <g id="patch_10">
+   <path d="M 14 281 
+L 504.740157 281 
+L 504.740157 261 
+L 14 261 
+z
+" style="fill: #f0f5f7"/>
+  </g>
+  <g id="patch_11">
+   <path d="M 14 321 
+L 504.740157 321 
+L 504.740157 301 
+L 14 301 
+z
+" style="fill: #f0f5f7"/>
+  </g>
+  <g id="line2d_1">
+   <path d="M 14 341 
+L 504.740157 341 
+" style="fill: none; stroke: #d7e2e7; stroke-width: 0.55; stroke-linecap: square"/>
+  </g>
+  <g id="text_1">
+   <text style="fill: #006b60; font: 700 7.7px 'Microsoft YaHei'; text-anchor: start" x="14" y="17.120508" transform="rotate(-0 14 17.120508)">×4 超分辨率     /     RTX 3090     /     单帧推理</text>
+  </g>
+  <g id="text_2">
+   <text style="fill: #405e72; font: 7.4px 'Microsoft YaHei'; text-anchor: end" x="504.740157" y="17.037891" transform="rotate(-0 504.740157 17.037891)">DIV2K 验证集     ·     15 张图</text>
+  </g>
+  <g id="text_3">
+   <text style="fill: #122f45; font: 700 13.7px 'Microsoft YaHei'; text-anchor: start" x="14" y="40.04043" transform="rotate(-0 14 40.04043)">轻量超分模型在 720p 和 1080p 的推理帧率</text>
+  </g>
+  <g id="text_4">
+   <text style="fill: #405e72; font: 7.95px 'Microsoft YaHei'; text-anchor: start" x="14" y="57.336555" transform="rotate(-0 14 57.336555)">相对同样使用专用 CUDA 内核的八块版，CUST-S 在 720p 和 1080p 的 FPS 分别提升 53.6% 和 53.9%。</text>
+  </g>
+  <g id="text_5">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: start" x="19" y="78.996582" transform="rotate(-0 19 78.996582)">模型</text>
+  </g>
+  <g id="text_6">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: middle" x="135" y="78.996582" transform="rotate(-0 135 78.996582)">参数量</text>
+  </g>
+  <g id="text_7">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: middle" x="205" y="78.996582" transform="rotate(-0 205 78.996582)">720p   FPS</text>
+  </g>
+  <g id="text_8">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: middle" x="298" y="78.996582" transform="rotate(-0 298 78.996582)">毫秒 / 帧</text>
+  </g>
+  <g id="text_9">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: middle" x="378" y="78.996582" transform="rotate(-0 378 78.996582)">1080p   FPS</text>
+  </g>
+  <g id="text_10">
+   <text style="fill: #ffffff; font: 700 7.25px 'Microsoft YaHei'; text-anchor: middle" x="471" y="78.996582" transform="rotate(-0 471 78.996582)">毫秒 / 帧</text>
+  </g>
+  <g id="text_11">
+   <text style="fill: #122f45; font: 700 7.3px 'Microsoft YaHei'; text-anchor: start" x="19" y="97.510352" transform="rotate(-0 19 97.510352)">专用 CUDA 内核   ·   两个八块模型使用同等级优化</text>
+  </g>
+  <g id="text_12">
+   <text style="fill: #006b60; font: 700 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="116.06543" transform="rotate(-0 19 116.06543)">CUST-S</text>
+  </g>
+  <g id="text_13">
+   <text style="fill: #006b60; font: 700 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="115.955273" transform="rotate(-0 135 115.955273)">198,873</text>
+  </g>
+  <g id="text_14">
+   <text style="fill: #006b60; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="116.313281" transform="rotate(-0 205 116.313281)">73.43</text>
+  </g>
+  <g id="text_15">
+   <text style="fill: #006b60; font: 700 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="116.037891" transform="rotate(-0 298 116.037891)">13.62</text>
+  </g>
+  <g id="text_16">
+   <text style="fill: #006b60; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="116.313281" transform="rotate(-0 378 116.313281)">33.58</text>
+  </g>
+  <g id="text_17">
+   <text style="fill: #006b60; font: 700 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="116.037891" transform="rotate(-0 471 116.037891)">29.78</text>
+  </g>
+  <g id="text_18">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="136.06543" transform="rotate(-0 19 136.06543)">CUST-296K</text>
+  </g>
+  <g id="text_19">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="135.955273" transform="rotate(-0 135 135.955273)">296,013</text>
+  </g>
+  <g id="text_20">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="136.313281" transform="rotate(-0 205 136.313281)">47.80</text>
+  </g>
+  <g id="text_21">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="136.037891" transform="rotate(-0 298 136.037891)">20.92</text>
+  </g>
+  <g id="text_22">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="136.313281" transform="rotate(-0 378 136.313281)">21.82</text>
+  </g>
+  <g id="text_23">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="136.037891" transform="rotate(-0 471 136.037891)">45.83</text>
+  </g>
+  <g id="text_24">
+   <text style="fill: #122f45; font: 700 7.3px 'Microsoft YaHei'; text-anchor: start" x="19" y="154.631258" transform="rotate(-0 19 154.631258)">PyTorch 实现   ·   按 1080p 帧率排序</text>
+  </g>
+  <g id="text_25">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="173.06543" transform="rotate(-0 19 173.06543)">RLFN-cut</text>
+  </g>
+  <g id="text_26">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="172.955273" transform="rotate(-0 135 172.955273)">317,218</text>
+  </g>
+  <g id="text_27">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="173.313281" transform="rotate(-0 205 173.313281)">240.79</text>
+  </g>
+  <g id="text_28">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="173.037891" transform="rotate(-0 298 173.037891)">4.15</text>
+  </g>
+  <g id="text_29">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="173.313281" transform="rotate(-0 378 173.313281)">115.45</text>
+  </g>
+  <g id="text_30">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="173.037891" transform="rotate(-0 471 173.037891)">8.66</text>
+  </g>
+  <g id="text_31">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="193.06543" transform="rotate(-0 19 193.06543)">IMDN</text>
+  </g>
+  <g id="text_32">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="192.955273" transform="rotate(-0 135 192.955273)">715,176</text>
+  </g>
+  <g id="text_33">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="193.313281" transform="rotate(-0 205 193.313281)">132.12</text>
+  </g>
+  <g id="text_34">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="193.037891" transform="rotate(-0 298 193.037891)">7.57</text>
+  </g>
+  <g id="text_35">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="193.313281" transform="rotate(-0 378 193.313281)">62.03</text>
+  </g>
+  <g id="text_36">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="193.037891" transform="rotate(-0 471 193.037891)">16.12</text>
+  </g>
+  <g id="text_37">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="213.02207" transform="rotate(-0 19 213.02207)">MAN-tiny</text>
+  </g>
+  <g id="text_38">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="212.955273" transform="rotate(-0 135 212.955273)">150,024</text>
+  </g>
+  <g id="text_39">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="213.313281" transform="rotate(-0 205 213.313281)">92.83</text>
+  </g>
+  <g id="text_40">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="213.037891" transform="rotate(-0 298 213.037891)">10.77</text>
+  </g>
+  <g id="text_41">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="213.313281" transform="rotate(-0 378 213.313281)">43.21</text>
+  </g>
+  <g id="text_42">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="213.037891" transform="rotate(-0 471 213.037891)">23.15</text>
+  </g>
+  <g id="text_43">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="233.02207" transform="rotate(-0 19 233.02207)">PLKSR-tiny</text>
+  </g>
+  <g id="text_44">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="232.955273" transform="rotate(-0 135 232.955273)">2,370,544</text>
+  </g>
+  <g id="text_45">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="233.313281" transform="rotate(-0 205 233.313281)">47.80</text>
+  </g>
+  <g id="text_46">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="233.037891" transform="rotate(-0 298 233.037891)">20.92</text>
+  </g>
+  <g id="text_47">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="233.313281" transform="rotate(-0 378 233.313281)">20.64</text>
+  </g>
+  <g id="text_48">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="233.037891" transform="rotate(-0 471 233.037891)">48.45</text>
+  </g>
+  <g id="text_49">
+   <text style="fill: #006b60; font: 700 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="253.06543" transform="rotate(-0 19 253.06543)">CUST-S</text>
+  </g>
+  <g id="text_50">
+   <text style="fill: #006b60; font: 700 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="252.955273" transform="rotate(-0 135 252.955273)">198,873</text>
+  </g>
+  <g id="text_51">
+   <text style="fill: #006b60; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="253.313281" transform="rotate(-0 205 253.313281)">20.49</text>
+  </g>
+  <g id="text_52">
+   <text style="fill: #006b60; font: 700 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="253.037891" transform="rotate(-0 298 253.037891)">48.81</text>
+  </g>
+  <g id="text_53">
+   <text style="fill: #006b60; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="253.313281" transform="rotate(-0 378 253.313281)">8.94</text>
+  </g>
+  <g id="text_54">
+   <text style="fill: #006b60; font: 700 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="253.037891" transform="rotate(-0 471 253.037891)">111.89</text>
+  </g>
+  <g id="text_55">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="273.06543" transform="rotate(-0 19 273.06543)">CUST-296K</text>
+  </g>
+  <g id="text_56">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="272.955273" transform="rotate(-0 135 272.955273)">296,013</text>
+  </g>
+  <g id="text_57">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="273.313281" transform="rotate(-0 205 273.313281)">17.01</text>
+  </g>
+  <g id="text_58">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="273.037891" transform="rotate(-0 298 273.037891)">58.79</text>
+  </g>
+  <g id="text_59">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="273.313281" transform="rotate(-0 378 273.313281)">7.35</text>
+  </g>
+  <g id="text_60">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="273.037891" transform="rotate(-0 471 273.037891)">135.99</text>
+  </g>
+  <g id="text_61">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="293.06543" transform="rotate(-0 19 293.06543)">CUST-Small EMA</text>
+  </g>
+  <g id="text_62">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="292.955273" transform="rotate(-0 135 292.955273)">309,213</text>
+  </g>
+  <g id="text_63">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="293.313281" transform="rotate(-0 205 293.313281)">13.84</text>
+  </g>
+  <g id="text_64">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="293.037891" transform="rotate(-0 298 293.037891)">72.27</text>
+  </g>
+  <g id="text_65">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="293.313281" transform="rotate(-0 378 293.313281)">6.38</text>
+  </g>
+  <g id="text_66">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="293.037891" transform="rotate(-0 471 293.037891)">156.71</text>
+  </g>
+  <g id="text_67">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="313.04375" transform="rotate(-0 19 313.04375)">Graphene-light</text>
+  </g>
+  <g id="text_68">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="312.955273" transform="rotate(-0 135 312.955273)">691,623</text>
+  </g>
+  <g id="text_69">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="313.313281" transform="rotate(-0 205 313.313281)">3.85</text>
+  </g>
+  <g id="text_70">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="313.037891" transform="rotate(-0 298 313.037891)">259.91</text>
+  </g>
+  <g id="text_71">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="313.313281" transform="rotate(-0 378 313.313281)">1.97</text>
+  </g>
+  <g id="text_72">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="313.037891" transform="rotate(-0 471 313.037891)">508.08</text>
+  </g>
+  <g id="text_73">
+   <text style="fill: #122f45; font: 7.5px 'Microsoft YaHei'; text-anchor: start" x="19" y="333.06543" transform="rotate(-0 19 333.06543)">SST-XL+ *</text>
+  </g>
+  <g id="text_74">
+   <text style="fill: #122f45; font: 7.1px 'Microsoft YaHei'; text-anchor: middle" x="135" y="332.955273" transform="rotate(-0 135 332.955273)">34,888,675</text>
+  </g>
+  <g id="text_75">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="205" y="333.313281" transform="rotate(-0 205 333.313281)">0.85</text>
+  </g>
+  <g id="text_76">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="298" y="333.037891" transform="rotate(-0 298 333.037891)">1,181.71</text>
+  </g>
+  <g id="text_77">
+   <text style="fill: #122f45; font: 700 8.4px 'Microsoft YaHei'; text-anchor: middle" x="378" y="333.313281" transform="rotate(-0 378 333.313281)">0.34</text>
+  </g>
+  <g id="text_78">
+   <text style="fill: #122f45; font: 7.4px 'Microsoft YaHei'; text-anchor: middle" x="471" y="333.037891" transform="rotate(-0 471 333.037891)">2,959.27</text>
+  </g>
+  <g id="text_79">
+   <text style="fill: #006b60; font: 700 7.8px 'Microsoft YaHei'; text-anchor: start" x="14" y="357.292469" transform="rotate(-0 14 357.292469)">五次训练的 CUST-S（专用 CUDA）   720p   73.43 ± 0.41 FPS      1080p   33.58 ± 0.10 FPS</text>
+  </g>
+  <g id="text_80">
+   <text style="fill: #405e72; font: 6.95px 'Microsoft YaHei'; text-anchor: start" x="14" y="372.913965" transform="rotate(-0 14 372.913965)">输入 320 × 180 和 480 × 270，输出 1280 × 720 和 1920 × 1080。批量 1，计时排除读图、主机传输、编码及显示。</text>
+  </g>
+  <g id="text_81">
+   <text style="fill: #405e72; font: 6.95px 'Microsoft YaHei'; text-anchor: start" x="14" y="385.913965" transform="rotate(-0 14 385.913965)">每份权重按 15 张图的中位耗时换算帧率。CUST-S 取五份权重的均值，± 为样本标准差。其他模型各测一份权重。</text>
+  </g>
+  <g id="text_82">
+   <text style="fill: #405e72; font: 6.95px 'Microsoft YaHei'; text-anchor: start" x="14" y="398.913965" transform="rotate(-0 14 398.913965)">* SST-XL+ 的注意力使用 BF16，其余计算使用 FP32。不同实现的优化程度会影响结果，分组内更适合直接比较。</text>
+  </g>
+ </g>
+</svg>

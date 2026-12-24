@@ -4,6 +4,12 @@
 
 ![本机对照](reports/sota/cust-s-x4-local.png)
 
+### [推理速度补测](reports/sota/speed/README.md)
+
+同一张 RTX 3090 上，五个种子的 CUST-S 与八块版均测试 PyTorch 和专用 CUDA 内核。另有七个参考模型在相同输入上的逐次延迟记录。原部署测速和本轮补测单独列出。
+
+![同机帧率与每帧耗时](reports/sota/speed/fps.png)
+
 [同图复测与公开论文对照](reports/sota/README.md) · [五次训练逐集分数](runs/x4/sub200/seeds/summary.md) · [单图稳定性](runs/x4/sub200/seeds/stability.md) · [结构图](reports/CUST-S-x4.png) · [第三方说明](THIRD_PARTY.md)
 
 ## 结果与范围

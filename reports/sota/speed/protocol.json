@@ -1,0 +1,168 @@
+{
+  "start": "2026-12-25T00:12:04",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "batch": 1,
+  "tf32": false,
+  "validation": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+  "script": "e1da821b54dcbaf8245cc0e2625691dbf668942548fd330f0cc9529d29cfc8ce",
+  "frames": [
+    "0806",
+    "0832",
+    "0890",
+    "0882",
+    "0813",
+    "0817",
+    "0802",
+    "0825",
+    "0895",
+    "0801",
+    "0899",
+    "0829",
+    "0853",
+    "0833",
+    "0889"
+  ],
+  "models": {
+    "fast-42": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "CUDA",
+      "seed": 42,
+      "weights": "6e777deea58396460fc4be0b5b7944a81793eb3af5bfcb87c5ed5e8f73490368"
+    },
+    "torch-42": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "PyTorch",
+      "seed": 42,
+      "weights": "6e777deea58396460fc4be0b5b7944a81793eb3af5bfcb87c5ed5e8f73490368"
+    },
+    "fast-123": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "CUDA",
+      "seed": 123,
+      "weights": "7c9970bab62cbf32d37d170e1ccaf16409f1e7a1a22c6f273f29b59f30dc451b"
+    },
+    "torch-123": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "PyTorch",
+      "seed": 123,
+      "weights": "7c9970bab62cbf32d37d170e1ccaf16409f1e7a1a22c6f273f29b59f30dc451b"
+    },
+    "fast-2024": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "CUDA",
+      "seed": 2024,
+      "weights": "e33999caf7b826eb3d1727166a2743e62e2621b31fe675622523c5533e35c9a9"
+    },
+    "torch-2024": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "PyTorch",
+      "seed": 2024,
+      "weights": "e33999caf7b826eb3d1727166a2743e62e2621b31fe675622523c5533e35c9a9"
+    },
+    "fast-3407": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "CUDA",
+      "seed": 3407,
+      "weights": "df7bbc28dbaf3dfe4ce9b0cf532c817a413c62e4d0f5d59fb7a2002210b62275"
+    },
+    "torch-3407": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "PyTorch",
+      "seed": 3407,
+      "weights": "df7bbc28dbaf3dfe4ce9b0cf532c817a413c62e4d0f5d59fb7a2002210b62275"
+    },
+    "fast-8888": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "CUDA",
+      "seed": 8888,
+      "weights": "47b6021f9a5e533cbfca0111c8bb04ea3b4908326dcf096de37270520d28af22"
+    },
+    "torch-8888": {
+      "name": "CUST-S",
+      "params": 198873,
+      "backend": "PyTorch",
+      "seed": 8888,
+      "weights": "47b6021f9a5e533cbfca0111c8bb04ea3b4908326dcf096de37270520d28af22"
+    },
+    "parent_fast": {
+      "name": "CUST-296K",
+      "params": 296013,
+      "backend": "CUDA",
+      "seed": 0,
+      "weights": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d"
+    },
+    "parent": {
+      "name": "CUST-296K",
+      "params": 296013,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d"
+    },
+    "EMA": {
+      "name": "CUST-Small EMA",
+      "params": 309213,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29"
+    },
+    "MAN": {
+      "name": "MAN-tiny",
+      "params": 150024,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "f60011de02edbcc7bbc6ba2d076cf94ccc5af4b8f742619b09e6fb41c4735eb8"
+    },
+    "RLFN": {
+      "name": "RLFN-cut",
+      "params": 317218,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "ca81b7757708ce749ac3766589690db6c2729961d026c0137e7659924ec36622"
+    },
+    "IMDN": {
+      "name": "IMDN",
+      "params": 715176,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "e660c38221147217a136debeb99eb304d62d9c0f73ac421ed66281b619719714"
+    },
+    "PLKSR-tiny": {
+      "name": "PLKSR-tiny",
+      "params": 2370544,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "5dd06179ca2190439577348409f181c61dc9fd6c46c08500b2fab2eddd56300a"
+    },
+    "Graphene": {
+      "name": "Graphene-light",
+      "params": 691623,
+      "backend": "PyTorch",
+      "seed": 0,
+      "weights": "1785a0fe77376b7699593deef0ab8a0fa02961a86ed57dd6c987836f3546ee44"
+    },
+    "SST": {
+      "name": "SST-XL+",
+      "params": 34888675,
+      "backend": "PyTorch BF16 attention",
+      "seed": 0,
+      "weights": "1caed4fd4dbbd75b61337fcfc507f93f0a3134183b692b341d3a21f5aec748e0"
+    }
+  },
+  "precision": "FP32 except BF16 attention in SST-XL+",
+  "random_order_seed": 2304,
+  "method": "DIV2K validation center crops on GPU. For each output size warm each model twice. On each frame interleave all models in random order. One warm-up then one timed forward per model using CUDA events. No disk IO, transfers, encoding or ensemble.",
+  "finished": "2026-12-25T00:15:38",
+  "timings_sha": "c52914c7fd863b43a31d5faaf66f811de569ccfbd8bd0e6623e770a804523284"
+}

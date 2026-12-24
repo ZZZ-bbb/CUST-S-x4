@@ -10,6 +10,7 @@ def report(dest,loc,papers,losses,summary):
         return f"| {model_link(r)} | {r['params']:,} | {r['train']} | {r['macro_psnr']:.4f} | {r['macro_ssim']:.5f} |"
     table = ['| 模型及来源 | 参数量 | 训练数据 | 平均 PSNR (dB) | 平均 SSIM |','|---|---:|---|---:|---:|']
     lines = ['# ×4 超分辨率对比','',
+        '[五份训练权重和各参照模型的 FPS 补测](speed/README.md) · [帧率与耗时图](speed/fps.png)','',
         '![同图复测](cust-s-x4-local.png)','',
         f"在固定初始化下，CUST-S 的五集等权 PSNR 为 **{s['macro_psnr']:.5f} ± {s['macro_psnr_sd']:.5f} dB**。"
         f"相对八块版的平均损失为 **{losses[:,-1].mean():.5f} ± {losses[:,-1].std(ddof=1):.5f} dB**，"

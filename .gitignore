@@ -37,6 +37,7 @@ node_modules/
 *.png
 !reports/CUST-S-x4.png
 !reports/sota/*.png
+!reports/sota/speed/*.png
 *.lock
 STOP
 .runtime/*
