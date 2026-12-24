@@ -1,0 +1,112 @@
+{
+  "name": "MAN-tiny",
+  "scale": 4,
+  "params": 150024,
+  "source": "9cd43d94fe5500cb64c40cd22c08f4dc5f17de01",
+  "arch_sha": "55f6d55960ee94190c4c93ae159b5f7e77a46a801da76927138f5e334757d5f8",
+  "sha256": "f60011de02edbcc7bbc6ba2d076cf94ccc5af4b8f742619b09e6fb41c4735eb8",
+  "manifest": "887cb63c0bcc8ae85bd9ea8747f32ea737c18432e4ba09d3d896a62d54bda3c1",
+  "train": {
+    "train_x4.csv": 800,
+    "valid_x4.csv": 100,
+    "flickr2k_x4_unique.csv": 2591
+  },
+  "dtype": "FP32",
+  "tf32": false,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "ensemble": false,
+  "protocol": "Full single image, 8-bit RGB, Y with 4 HR pixels shaved",
+  "counts": {
+    "Set5": 5,
+    "Set14": 14,
+    "BSD100": 100,
+    "Urban100": 100,
+    "Manga109": 109
+  },
+  "checks": [
+    {
+      "dataset": "Set5",
+      "id": "baby",
+      "abs_psnr_error": 5.788036645526518e-07,
+      "abs_ssim_error": 5.57681096635676e-07
+    },
+    {
+      "dataset": "Set5",
+      "id": "woman",
+      "abs_psnr_error": 1.3253715884786743e-06,
+      "abs_ssim_error": 5.998808476626039e-07
+    },
+    {
+      "dataset": "Set14",
+      "id": "baboon",
+      "abs_psnr_error": 3.6795042035464576e-07,
+      "abs_ssim_error": 1.3105733123186525e-06
+    },
+    {
+      "dataset": "Set14",
+      "id": "zebra",
+      "abs_psnr_error": 1.159249041648991e-06,
+      "abs_ssim_error": 1.3485215487607505e-06
+    },
+    {
+      "dataset": "Urban100",
+      "id": "img001",
+      "abs_psnr_error": 1.9599000466996586e-06,
+      "abs_ssim_error": 1.280080236143455e-06
+    },
+    {
+      "dataset": "Urban100",
+      "id": "img100",
+      "abs_psnr_error": 9.538879517378973e-07,
+      "abs_ssim_error": 6.255398423693492e-07
+    },
+    {
+      "dataset": "BSD100",
+      "id": "101085",
+      "abs_psnr_error": 4.197611431777659e-07,
+      "abs_ssim_error": 9.911298907150368e-07
+    },
+    {
+      "dataset": "BSD100",
+      "id": "97033",
+      "abs_psnr_error": 6.82922845385292e-07,
+      "abs_ssim_error": 8.519095165970825e-07
+    },
+    {
+      "dataset": "Manga109",
+      "id": "ARMS",
+      "abs_psnr_error": 2.042389116496679e-06,
+      "abs_ssim_error": 4.672934721394739e-07
+    },
+    {
+      "dataset": "Manga109",
+      "id": "YumeiroCooking",
+      "abs_psnr_error": 1.7853799576528218e-06,
+      "abs_ssim_error": 4.343036901222064e-07
+    }
+  ],
+  "scores": {
+    "Set5": {
+      "psnr": 32.072901841355794,
+      "ssim": 0.8929592322529618
+    },
+    "Set14": {
+      "psnr": 28.531965221552095,
+      "ssim": 0.780089367523877
+    },
+    "BSD100": {
+      "psnr": 27.504804477391144,
+      "ssim": 0.7342850208816765
+    },
+    "Urban100": {
+      "psnr": 25.83679506812537,
+      "ssim": 0.7783931365992846
+    },
+    "Manga109": {
+      "psnr": 30.171953773411403,
+      "ssim": 0.9046126045635016
+    }
+  },
+  "per_image_sha": "454d344b3ba7d997f86a43ca7e255658206b8a6bf621b40935ece3f6aa1f164d"
+}

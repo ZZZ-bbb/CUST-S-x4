@@ -1,0 +1,12 @@
+%%{init: {"theme":"base", "themeVariables":{"fontFamily":"Microsoft YaHei, sans-serif","fontSize":"20px","lineColor":"#879BAF","background":"#ffffff"},"flowchart":{"curve":"linear","useMaxWidth":false,"htmlLabels":false,"nodeSpacing":22,"rankSpacing":29,"padding":12,"diagramPadding":6}}}%%
+flowchart LR
+  %% 上排为原八块版。下排为 S 版，仅在第 1、7 块重新分组。
+  P1("第 1 块<br/>分组") --> P2("第 2 块<br/>分组") --> P3("第 3 块<br/>分组") --> P4("第 4 块<br/>分组") --> P5("第 5 块<br/>分组") --> P6("第 6 块<br/>分组") --> P7("第 7 块<br/>分组") --> P8("第 8 块<br/>分组")
+  S1("第 1 块<br/>分组") --> S2("第 2 块<br/>复用") --> S3("第 3 块<br/>复用") --> S4("第 4 块<br/>复用") --> S5("第 5 块<br/>复用") --> S6("第 6 块<br/>复用") --> S7("第 7 块<br/>分组") --> S8("第 8 块<br/>复用")
+  classDef base fill:#EDF2F7,stroke:#C0CDDA,color:#39536D,stroke-width:1.3px,font-weight:bold
+  classDef compute fill:#006A61,stroke:#006A61,color:#FFFFFF,stroke-width:1.3px,font-weight:bold
+  classDef reuse fill:#E6F6F1,stroke:#84C7B8,color:#005C54,stroke-width:1.3px,font-weight:bold
+  class P1,P2,P3,P4,P5,P6,P7,P8 base
+  class S1,S7 compute
+  class S2,S3,S4,S5,S6,S8 reuse
+  linkStyle 7,8,9,10,11,12,13 stroke:#308779,stroke-width:2px

@@ -1,0 +1,147 @@
+{
+  "schema": "cust-s-x4-replicas-v1",
+  "seed": 123,
+  "weights_sha": "7c9970bab62cbf32d37d170e1ccaf16409f1e7a1a22c6f273f29b59f30dc451b",
+  "tensor_sha": "59465f7ac6612cc3a4ec87ad17f2f17e59f2b5b2dfa7ed0a0daee8626c4b19ed",
+  "stages": {
+    "b1": {
+      "seed": 123,
+      "bank_seed": 555093860,
+      "step": 10500,
+      "sha": "3346a28aca9246dace88624af842204c6d070f9e087ce47347f1d689cb7c45d4",
+      "config_sha": "c622a4c874483140ff21389c43be00618db856da3c3e64405cdb07638c7dd5af"
+    },
+    "b2": {
+      "seed": 1907903062,
+      "bank_seed": 4051037495,
+      "step": 41000,
+      "sha": "79217fd3b2bae9f348c78054dedf716f6168f47bcf4d2371450543ae08fd4bd2",
+      "config_sha": "93056b2d3e4c82468cecc375506e9c20a0cf83865ccbb2bfb30031dd2ceb7ddb"
+    },
+    "rt": {
+      "seed": 1993330788,
+      "bank_seed": 4230849444,
+      "step": 20000,
+      "sha": "70edaa8f9476488238cafb8e82f56c7e7e51a872546605fd3ea7ef3462a6fe85",
+      "config_sha": "ac419f6cd21cade1bb83f91c380b70b7d23c2f02ea28f727ffacee40d63c6644"
+    },
+    "r2": {
+      "seed": 3730079136,
+      "bank_seed": 2108578763,
+      "step": 110000,
+      "sha": "19038f0d516478d3077c8039a3f62d26fbfdc212a15786c7c261560a9b6ff6d1",
+      "config_sha": "f217f61353a82980a69a4747b9ebd358dbd89e440865bc7e4b78442216abec6b"
+    },
+    "r3": {
+      "seed": 1917182200,
+      "bank_seed": 655727439,
+      "step": 50000,
+      "sha": "16af3f29bce2b80c07deb530561e725eb82e314e2f4855d196cdeb8f067f9ccc",
+      "config_sha": "17f510998ec93e39def4db5a2d529086cda94fa7f0589b07d34e72fae435043d"
+    },
+    "r4t": {
+      "seed": 3245935180,
+      "bank_seed": 17868453,
+      "step": 18000,
+      "sha": "fc422b5c072fd069ab0a3c00aa71259662a83a82971e4e906fad8358cd81e201",
+      "config_sha": "b065c934fa089adf83c962ef8e8cfd14423c7a7051ede8f3c1121a6a6a28e4e7"
+    }
+  },
+  "protocol_sha": "48fad74ed3bbcdadcec55a4c2450a6e35b1495d7e276bb8035da4f5a21c8c3ed",
+  "freeze_sha": "d1f7b097cfaef3d300ef96b8b2d730c875b43f98434d3c73a4667bee0efcf64f",
+  "parent": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "baseline_sha": "43b6238dda2ed0ab0266054c134cd7a3d2d1be8f9077c7b17914c5aab0381dd7",
+  "manifest": "887cb63c0bcc8ae85bd9ea8747f32ea737c18432e4ba09d3d896a62d54bda3c1",
+  "model_code": {
+    "x4_sub200.py": "17bb9482337b1ca9932f2a277a59878f9145149eea650e3f05658bdbc0b7824a",
+    "x4_sub200_fast.py": "48bc1dc946b9b4c5e6dc43af823ee2694a3217931fa561bc22a0e8695a02e5f3",
+    "x4_sub200_cuda.py": "a67a0a94e2ad9aea13d6b44a0d2768ad95be70a48c8b9490ad0442795f931822",
+    "x4_sub200.cu": "6a79e49cfe14f56b506f90dd7a697fd03acc05b08bff1eb8cdf9323be9b7bcda",
+    "x4_sub200_joint.py": "e967cd7711756bce4ded085951596cb68f3496fad4ce6c7ac4dd70de3696c266",
+    "x4_sub200_joint.cu": "a19554904a805d5a45dda784e809bad4e3b568d11600eba36411c958b8857f97",
+    "x4_sub200_ffn.cu": "47560d43b865fb189a26d19d753a10012ad674f3a3c5093bca3d97894cb6408b",
+    "x4_sub200_hybrid.py": "fb444e369aa67eb212b7430ff98e12831bf0657785e1e76afd495c0cbaacd93b",
+    "x4_sub200_partition.py": "f8326a4288ee2dbdac809e9bceeed3d035c5b0f979b631e2f3fc55ccbd57386e",
+    "x4_sub200_routes.py": "b7f28d12b42bcb8bd77995a8612a3aada3431edee0bada1370693a344c573442",
+    "x4_sub200_routes_fast.py": "87ac92cb2b53093b74c146bb9bf52141d590eff92619901658b6fcda9bc2c96f"
+  },
+  "metric_code": {
+    "x4_benchmark.py": "8b5b69c8923b60e2401800413fb8ab089353bce7d188babb81abcbfbb8a2a02d",
+    "audit_bicubic.py": "fd374a9a376232d232cee51eac369ed771ee16f8acaa1f5d7c10664f0cee0ae3",
+    "sr_data.py": "ae16b7cf187bcde35c9bf1ac301d89f660e9890498352167924e70f17352c030"
+  },
+  "mode": "fast",
+  "dtype": "FP32",
+  "tf32": false,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "params": 198873,
+  "train_counts": {
+    "train_x4.csv": 800,
+    "valid_x4.csv": 100,
+    "flickr2k_x4_unique.csv": 2591
+  },
+  "lock_sha": "a00450a46fd1ab2ff24e2acc90867c134c409403de5d56481dc6e1fc072c5516",
+  "csv_sha": "eb88cc2458c1ca7bc1bf23ba74276e757492220e38543dd6f2a2caf5b9c2cdfd",
+  "groups": {
+    "Set5": {
+      "psnr": 32.46711988713237,
+      "ssim": 0.8982667581847282,
+      "loss": 0.032771339883665006,
+      "ssim_loss": 0.0003251022143205606,
+      "parent_fast": 32.499891227016036,
+      "parent_fast_ssim": 0.8985918603990488
+    },
+    "Set14": {
+      "psnr": 28.832148993601834,
+      "ssim": 0.7860390871577331,
+      "loss": 0.017260205522348367,
+      "ssim_loss": 0.0002073724198387028,
+      "parent_fast": 28.84940919912418,
+      "parent_fast_ssim": 0.7862464595775718
+    },
+    "BSD100": {
+      "psnr": 27.70444076859586,
+      "ssim": 0.7405366455320186,
+      "loss": 0.023817389086336647,
+      "ssim_loss": 0.0009666436117879484,
+      "parent_fast": 27.7282581576822,
+      "parent_fast_ssim": 0.7415032891438065
+    },
+    "Urban100": {
+      "psnr": 26.517506960503084,
+      "ssim": 0.797235755084301,
+      "loss": 0.12018655722016089,
+      "ssim_loss": 0.0036511511690779075,
+      "parent_fast": 26.637693517723243,
+      "parent_fast_ssim": 0.800886906253379
+    },
+    "Manga109": {
+      "psnr": 31.117990802747634,
+      "ssim": 0.9145468941228544,
+      "loss": 0.04350551144685597,
+      "ssim_loss": 0.0006303742468457185,
+      "parent_fast": 31.16149631419449,
+      "parent_fast_ssim": 0.9151772683697001
+    }
+  },
+  "macro": {
+    "psnr": 29.327841482516156,
+    "ssim": 0.8273250280163271,
+    "loss": 0.047508200631873373,
+    "ssim_loss": 0.0011561287323741676,
+    "parent_fast": 29.375349683148027,
+    "parent_fast_ssim": 0.8284811567487012
+  },
+  "pooled": {
+    "psnr": 28.597687365108154,
+    "ssim": 0.8199961357687653,
+    "loss": 0.05959754559478127,
+    "ssim_loss": 0.001631155475433273,
+    "parent_fast": 28.657284910702934,
+    "parent_fast_ssim": 0.8216272912441985
+  },
+  "n": 328,
+  "under": 279,
+  "all_sets_under": true
+}

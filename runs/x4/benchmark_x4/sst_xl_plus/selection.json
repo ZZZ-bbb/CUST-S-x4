@@ -1,0 +1,38 @@
+{
+  "model": "SST-XL+",
+  "params": 34888675,
+  "sha256": "1caed4fd4dbbd75b61337fcfc507f93f0a3134183b692b341d3a21f5aec748e0",
+  "source": "bcd613284145ddc1cb19a85c781060c03c9aa4c3",
+  "weights": "d52597f388fe9778dfa4252b683c2189dd5eea3d",
+  "files": {
+    "arch_utils.py": "3c8ce60d710566885b1d582dbf642ad646ac6bab31c61fa106e21187fe7f5c57",
+    "sst_arch.py": "0fc4aeb11f7f84b73c7e1373cd88fe3f9957c49fd7e22e6142e16e31e1381b3b",
+    "SSTXL_Plus_X4.yaml": "4160c6c0a609b28afcf3b7de82409c56b0d063c4deed2ed6bbccde4ff60d3eb9"
+  },
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "dtype": "FP32 with BF16 attention, PyTorch memory-efficient SDPA",
+  "tf32": false,
+  "manifest": "887cb63c0bcc8ae85bd9ea8747f32ea737c18432e4ba09d3d896a62d54bda3c1",
+  "counts": {
+    "Set5": 5,
+    "Set14": 14,
+    "BSD100": 100,
+    "Urban100": 100,
+    "Manga109": 109
+  },
+  "train": {
+    "train_x4.csv": 800,
+    "valid_x4.csv": 100,
+    "flickr2k_x4_unique.csv": 2591
+  },
+  "code": {
+    "x4_benchmark_sst.py": "f1dcdcf2a25947d57933926664eed888597468b647ac658566f7a372a349509a",
+    "x4_sst_encoder.py": "87a52972ce16a54a59f7433d334ba4e43201dfc71eef13a72bb3ac26eade2b41",
+    "audit_bicubic.py": "fd374a9a376232d232cee51eac369ed771ee16f8acaa1f5d7c10664f0cee0ae3",
+    "x4_benchmark.py": "8b5b69c8923b60e2401800413fb8ab089353bce7d188babb81abcbfbb8a2a02d"
+  },
+  "ensemble": false,
+  "scale": 4,
+  "protocol": "One full LR image, model reflection padding. RGB rounded to uint8, BT.601 Y with four HR pixels cropped at each edge."
+}

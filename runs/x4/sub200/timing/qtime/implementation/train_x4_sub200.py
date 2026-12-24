@@ -1,0 +1,251 @@
+"""Train a structured sub-200k model on DIV2K or deduplicated DF2K. No benchmark access."""
+import argparse
+from pathlib import Path
+import math
+import copy
+import time
+import traceback
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from train_x4_compact import augment
+from x4_four_eval import teacher,read,tr,validate,SHA,stamp,PUB
+from x4_four_step import Update
+from x4_sub200 import ROOT,load,export,setup,check,store
+from x4_compact_cache import PairedCache,distill
+from train_x4_four_extra import response_loss
+
+def progress_history():
+    records=[]
+    for file in ROOT.glob('*/valid.json'):
+        folder=file.parent
+        cfg=read(folder/'config.json')
+        if not cfg.get('n') or cfg['n']>=200000:continue
+        values=read(file)
+        if not values:continue
+        best=max(values,key=lambda v:v['psnr'])
+        records.append(dict(name=cfg['name'],n=cfg['n'],blocks=len(cfg['spec']['layers']),
+                         step=best['step'],psnr=best['psnr'],loss=-best['delta'],data=cfg['data'],
+                         middle=cfg['spec'].get('middle','dense' if all(layer[2:]==[30,30] for layer in cfg['spec']['layers']) else 'tucker'),sha=best['sha']))
+    return sorted(records,key=lambda r:r['name'])
+
+def publish(**fields):
+    fields['updated']=stamp()
+    if 'experiments' not in fields:fields['experiments']=progress_history()
+    for path in (ROOT/'live.json',PUB.with_name('sub200.json')):
+        for retry in range(20):
+            try:
+                tr.atomic_json(path,fields)
+                break
+            except PermissionError:
+                if retry==19:raise
+                time.sleep(.1)
+
+class Reconstruction(Update):
+    def __init__(self,net,kd,fft,l1,offline=False,consistent=False):
+        super().__init__(net,teacher() if kd and not offline else None)
+        self.offline=offline and bool(kd)
+        self.consistent=consistent
+        self.fft=fft
+        self.l1=l1
+    def loss(self,x,y,mask,coeff):
+        rgb=self.model(x) if self.consistent else self.model.core(x)
+        sr,gt=rgb[...,8:-8,8:-8],y[...,8:-8,8:-8]
+        main,pix,_=distill(sr,gt,None,0,self.fft,'rgb' if self.l1 else 'psnr')
+        kd=main.new_zeros(())
+        if self.teacher is not None:
+            with torch.no_grad():
+                fixed=(self.teacher(x) if self.consistent else self.teacher.core(x))[...,8:-8,8:-8]
+            kd=response_loss(sr,gt,fixed)
+        if self.offline:
+            # Full-frame, soft output supervision on clean training images.
+            # Prefer teacher pixels when the teacher is measurably more accurate.
+            def luma(z):return .299*z[:,:1]+.587*z[:,1:2]+.114*z[:,2:3]
+            target=mask[...,8:-8,8:-8]
+            pred=luma(sr)
+            with torch.no_grad():
+                truth=luma(gt)
+                err=F.avg_pool2d((pred-truth).square(),8)
+                mentor=F.avg_pool2d((target-truth).square(),8)
+                w=.15+.85*torch.sigmoid(6*(err-mentor)/(err+mentor+.000035))
+                w=F.interpolate(w,size=pred.shape[-2:],mode='nearest')
+            kd=(w*((pred-target).square()+.00000225).sqrt()).mean()
+        total=main+coeff[0]*kd
+        total.backward()
+        return torch.stack([main.detach(),pix,kd.detach(),total.detach()])
+
+def train(a):
+    setup()
+    tr.PATCH=a.patch
+    tr.BATCH=a.batch
+    assert a.name.isidentifier() and a.steps>0 and a.batch>0 and a.patch%4==0
+    assert 48<=a.patch<=96 or (a.patch==128 and a.data in ('stream','transfer','div'))
+    assert not (a.consistent and a.data=='transfer' and a.kd)
+    path=ROOT/a.init
+    assert path.resolve().is_relative_to(ROOT.resolve()) and path.is_file()
+    assert a.init.split('/')[0] not in ('cal7a','cal8a')
+    folder=ROOT/a.name
+    folder.mkdir(exist_ok=True)
+    torch.manual_seed(a.seed)
+    raw=load(path,'cpu')
+    n=check(raw)
+    assert n<200000
+    net=raw.to('cuda').train().requires_grad_(True)
+    ema=copy.deepcopy(net).eval().requires_grad_(False)
+    cfg=dict(**vars(a),spec=net.spec,n=n,source=tr.digest(path),teacher_sha=SHA if a.kd else None,
+             device=torch.cuda.get_device_name(),torch=str(torch.__version__),train_sha=tr.digest(tr.MAN/'train_x4.csv'),
+             valid_sha=tr.digest(tr.MAN/'valid_x4.csv'),checkpoints=sorted({a.steps,*[s for s in a.eval if 0<s<a.steps]}),
+             train='DIV2K 800 train' if a.data not in ('mixed','detailed','stream','transfer') else 'DIV2K 800 + Flickr2K unique 2591')
+    if not a.consistent:cfg.pop('consistent')
+    if a.data!='transfer':cfg.pop('mentor')
+    if a.data=='transfer':
+        from x4_sub200_teacher import TeacherStream,FLICKR,CHECK
+        assert 0<=a.bias<=1 and a.mentor.isidentifier()
+        cfg.pop('detail_bank')
+        cfg['extra_manifest']=FLICKR
+        cfg['overlap_audit']=CHECK
+        cfg['sampler']=tr.digest(Path(__file__).with_name('x4_sub200_teacher.py'))
+        cfg['mentor_manifest']=tr.digest(ROOT/a.mentor/'finished.json')
+        assert read(ROOT/a.mentor/'aligned.json')['config']==cfg['mentor_manifest']
+    elif a.data=='stream':
+        from x4_sub200_stream import Stream,FLICKR,CHECK
+        assert 0<=a.bias<=1
+        cfg.pop('detail_bank')
+        cfg['extra_manifest']=FLICKR
+        cfg['overlap_audit']=CHECK
+        cfg['sampler']=tr.digest(Path(__file__).with_name('x4_sub200_stream.py'))
+    elif a.data!='detailed':
+        for key in ['detail_bank','bias']:cfg.pop(key,None)
+    else:
+        from x4_sub200_data import Details
+        assert 0<=a.bias<=1 and a.detail_bank.isidentifier()
+        cfg['cache']=tr.digest(ROOT/a.detail_bank/'cache.json')
+    if a.data=='mixed':
+        from x4_four_data import Extended,FLICKR
+        cfg['extra_manifest']=FLICKR
+    if (folder/'config.json').exists():assert cfg==read(folder/'config.json')
+    tr.atomic_json(folder/'config.json',cfg)
+    gen=torch.Generator(device='cuda').manual_seed(a.seed+1)
+    codes=np.random.default_rng(a.seed+2).integers(8,size=a.steps)
+    opt=torch.optim.Adam(net.parameters(),lr=a.lr,betas=(.9,a.beta2),fused=True)
+    engine=Reconstruction(net,a.kd,a.fft,a.l1,a.data=='transfer',a.consistent)
+    stream=a.data in ('stream','transfer')
+    last=folder/'last.pt'
+    i,elapsed,losses,valid=0,0.,[],[]
+    if last.exists():
+        state=torch.load(last,map_location='cpu',weights_only=True)
+        assert state['config']==cfg
+        net.load_state_dict(state['net'])
+        ema.load_state_dict(state['ema'])
+        opt.load_state_dict(state['opt'])
+        i,elapsed,losses,valid=(state[k] for k in ('step','elapsed','losses','valid'))
+        gen.set_state(state['gen'])
+        del state
+    started=time.monotonic()
+    def seconds():return round(elapsed+time.monotonic()-started,2)
+    def status(stage,**extra):
+        info=dict(name=a.name,stage=stage,step=i,steps=a.steps,n=n,blocks=len(net.spec['layers']),
+                  val=valid,losses=losses[-2:],elapsed=seconds(),peak=round(torch.cuda.max_memory_allocated()/2**30,2),
+                  cfg=cfg,**extra)
+        tr.atomic_json(folder/'status.json',info)
+        publish(**info)
+        if stage!='training' or not i%500 or i==1:
+            print(stamp(),a.name,stage,i,extra or losses[-1:],flush=True)
+    def save():
+        if stream:data.save_log(folder)
+        store(dict(config=cfg,step=i,elapsed=seconds(),net=net.state_dict(),ema=ema.state_dict(),
+            opt=opt.state_dict(),losses=losses,valid=valid,gen=gen.get_state()),last)
+        tr.atomic_json(folder/'valid.json',valid)
+        tr.write_rows(folder/'loss.csv',losses)
+    if i==a.steps:
+        status('complete');return
+    status('loading')
+    if a.data=='transfer':data=TeacherStream(a.mentor,a.bank_seed,a.bias,a.steps,i)
+    elif a.data=='stream':data=Stream(a.bank_seed,a.bias,a.steps,i)
+    elif a.data=='mixed':data=Extended(folder,a.bank_seed)
+    elif a.data=='detailed':data=Details(a.detail_bank,a.bias)
+    elif a.data=='tiles':data=PairedCache('div96',a.patch,a.batch)
+    else:data=tr.Data(False)
+    assert len(data.valid)==100
+    empty=torch.zeros((a.batch,1,a.patch,a.patch),device='cuda',dtype=torch.bool)
+    coeff=torch.tensor([a.kd,0.,0.],device='cuda')
+    if not a.eager:
+        x,y,extra=data.sample(None,advance=False) if stream else data.sample(torch.Generator(device='cuda').manual_seed(1128))
+        context=extra.contiguous() if a.data=='transfer' else empty
+        engine.capture((x.contiguous(),y.contiguous(),context,coeff))
+        tr.atomic_json(folder/'graph.json',engine.capture_info)
+    def evaluate():
+        tag=f'ema_{i:06d}'
+        snapshot=folder/(tag+'.pt')
+        export(ema,snapshot,source=cfg['source'],run=a.name,step=i,seed=a.seed)
+        def progress(k,n):status('validation',processed=k,total=n)
+        progress(0,100)
+        result=validate(ema,data.valid,data.vpairs,folder,tag,progress)
+        valid.append(dict(**result,step=i,sha=tr.digest(snapshot)))
+        tr.atomic_json(folder/'valid.json',valid)
+    if not i and a.init_eval:evaluate()
+    status('training')
+    buf=[]
+    while i<a.steps:
+        x,y,extra=data.sample(gen)
+        x,y=augment(x,int(codes[i])),augment(y,int(codes[i]))
+        context=augment(extra,int(codes[i])) if a.data=='transfer' else empty
+        t=i/a.steps
+        scale=min(1.,(i+1)/a.warmup)*(a.end+(1-a.end)*.5*(1+math.cos(math.pi*t)))
+        fade=1. if t<=a.taper else .5*(1.+math.cos(math.pi*(t-a.taper)/(1.-a.taper)))
+        opt.param_groups[0]['lr']=a.lr*scale
+        values=engine(x,y,context,coeff*fade)
+        norm=torch.nn.utils.clip_grad_norm_(net.parameters(),1.,foreach=True)
+        opt.step()
+        with torch.no_grad():
+            torch._foreach_lerp_(list(ema.parameters()),list(net.parameters()),max(1.-a.decay,9/(i+10)))
+        buf.append(torch.cat([values,norm.view(1)]))
+        i+=1
+        if i==1 or i%100==0 or i in cfg['checkpoints']:
+            result=torch.stack(buf).mean(0).tolist()
+            buf=[]
+            assert np.isfinite(result).all(),result
+            losses.append(dict(step=i,seconds=seconds(),lr=a.lr*scale,fit=result[0],l1=result[1],kd=result[2],loss=result[3],norm=result[4]))
+            status('training')
+        if i in cfg['checkpoints']:evaluate()
+        if i%1000==0 or i in cfg['checkpoints'] or (folder/'STOP').exists():
+            save()
+            if (folder/'STOP').exists():
+                if stream:data.close()
+                status('paused')
+                return
+    if stream:data.close()
+    status('complete')
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('name')
+    p.add_argument('--init',required=True)
+    p.add_argument('--seed',type=int,default=4319)
+    p.add_argument('--batch',type=int,default=8)
+    p.add_argument('--patch',type=int,default=64)
+    p.add_argument('--steps',type=int,default=16000)
+    p.add_argument('--warmup',type=int,default=160)
+    p.add_argument('--decay',type=float,default=.997)
+    p.add_argument('--lr',type=float,default=.00018)
+    p.add_argument('--end',type=float,default=.1)
+    p.add_argument('--beta2',type=float,default=.99)
+    p.add_argument('--kd',type=float,default=0.)
+    p.add_argument('--fft',type=float,default=.0025)
+    p.add_argument('--l1',action='store_true')
+    p.add_argument('--consistent',action='store_true',help='Train through the single inference correction')
+    p.add_argument('--taper',type=float,default=.55)
+    p.add_argument('--data',choices=['tiles','div','mixed','detailed','stream','transfer'],default='div')
+    p.add_argument('--mentor',default='mentor')
+    p.add_argument('--detail-bank',default='bank1')
+    p.add_argument('--bias',type=float,default=.22)
+    p.add_argument('--bank-seed',type=int,default=5530)
+    p.add_argument('--init-eval',action='store_true')
+    p.add_argument('--eager',action='store_true')
+    p.add_argument('--eval',nargs='+',type=int,default=[1000,4000,8000,12000])
+    a=p.parse_args()
+    try:train(a)
+    except Exception:
+        publish(name=a.name,stage='failed',error=traceback.format_exc()[-900:])
+        raise

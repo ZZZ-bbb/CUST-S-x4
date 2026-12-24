@@ -1,0 +1,30 @@
+{
+  "sampler": "60d81e3732ae0c1be9a2d0951d148fb7c971f8165b942988beb678d916ec481f",
+  "records": [
+    {
+      "patch": 64,
+      "samples": 441,
+      "random": 212,
+      "ranked": 229,
+      "score_random": 2.2800331534801686,
+      "score_ranked": 4.791502132382337,
+      "distinct": 62,
+      "loaded": 69,
+      "aligned": 12,
+      "resumed": 4
+    },
+    {
+      "patch": 128,
+      "samples": 441,
+      "random": 212,
+      "ranked": 229,
+      "score_random": 2.3182084196769175,
+      "score_ranked": 4.104464107369771,
+      "distinct": 63,
+      "loaded": 69,
+      "aligned": 12,
+      "resumed": 4
+    }
+  ],
+  "mentor": "3b07ef32625849ae3d6521c85f79cc0520fa2c640bd1c76ea017407d0785c3f7"
+}

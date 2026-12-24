@@ -1,0 +1,152 @@
+{
+  "sha256": "8b82675f4fa408cc753c5179ee38ef63a3c51413e7d3f6ee3009a360d956c92c",
+  "parameters": 199485,
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ]
+    ],
+    "windows": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "flank": 0,
+    "group": 8,
+    "middle": "center",
+    "branches": [
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "XX",
+      "AA",
+      "AA"
+    ],
+    "overlap": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "no_lth": [
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "transient": true,
+    "partition": [
+      "full",
+      "shift_7_14",
+      "shift_14_4",
+      "shift_8_8",
+      "shift_4_14",
+      "full",
+      "shift_0_8",
+      "shift_8_0"
+    ],
+    "routes": [
+      1,
+      1,
+      1,
+      1,
+      5,
+      0,
+      5,
+      5
+    ],
+    "no_window_ffn": [
+      3,
+      5
+    ],
+    "halos": [
+      16,
+      0,
+      16,
+      0,
+      16,
+      0,
+      16,
+      0
+    ]
+  },
+  "model_code": {
+    "x4_sub200.py": "17bb9482337b1ca9932f2a277a59878f9145149eea650e3f05658bdbc0b7824a",
+    "x4_sub200_fast.py": "48bc1dc946b9b4c5e6dc43af823ee2694a3217931fa561bc22a0e8695a02e5f3",
+    "x4_sub200_cuda.py": "a67a0a94e2ad9aea13d6b44a0d2768ad95be70a48c8b9490ad0442795f931822",
+    "x4_sub200.cu": "6a79e49cfe14f56b506f90dd7a697fd03acc05b08bff1eb8cdf9323be9b7bcda",
+    "x4_sub200_joint.py": "e967cd7711756bce4ded085951596cb68f3496fad4ce6c7ac4dd70de3696c266",
+    "x4_sub200_joint.cu": "a19554904a805d5a45dda784e809bad4e3b568d11600eba36411c958b8857f97",
+    "x4_sub200_ffn.cu": "47560d43b865fb189a26d19d753a10012ad674f3a3c5093bca3d97894cb6408b",
+    "x4_sub200_hybrid.py": "fb444e369aa67eb212b7430ff98e12831bf0657785e1e76afd495c0cbaacd93b",
+    "x4_sub200_partition.py": "f8326a4288ee2dbdac809e9bceeed3d035c5b0f979b631e2f3fc55ccbd57386e",
+    "x4_sub200_routes.py": "b7f28d12b42bcb8bd77995a8612a3aada3431edee0bada1370693a344c573442",
+    "x4_sub200_routes_fast.py": "87ac92cb2b53093b74c146bb9bf52141d590eff92619901658b6fcda9bc2c96f"
+  },
+  "torch": "2.5.0+cu124",
+  "precision": "FP32",
+  "tf32": false
+}

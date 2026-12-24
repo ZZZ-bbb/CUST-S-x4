@@ -1,0 +1,366 @@
+{
+  "stage": "holdout_done",
+  "name": "recovery",
+  "step": 328,
+  "steps": 328,
+  "valid": [
+    {
+      "tag": "cut_1234",
+      "n": 100,
+      "psnr": 25.12041042327881,
+      "ssim": 0.6350225433707237,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -5.602301126242536,
+      "ds": -0.20857785972095397,
+      "wins": 0,
+      "keep": "1234",
+      "sha": "fd81133910610d8c05f6696fb4cfe192b0b6f3afea34b6320696f7cf065b9df2"
+    },
+    {
+      "tag": "cut_1278",
+      "n": 100,
+      "psnr": 29.439729175567628,
+      "ssim": 0.8144762897491455,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -1.282982373953719,
+      "ds": -0.029124113342532176,
+      "wins": 0,
+      "keep": "1278",
+      "sha": "667b42aec403b8074154c75b1d8886943cc83392dc2b19335e3bb3144ff5f6e9"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "plain_000250",
+      "n": 100,
+      "psnr": 30.04631700515747,
+      "ssim": 0.8279713469743729,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.6763945443638752,
+      "ds": -0.015629056117304814,
+      "wins": 0,
+      "step": 250,
+      "arm": "plain",
+      "sha": "1995701f93c348f55fb866b65e5ec01c262e9f0661f43aeaa240a0c2c4239432"
+    },
+    {
+      "tag": "jepa_000250",
+      "n": 100,
+      "psnr": 30.031429901123047,
+      "ssim": 0.8276363784074783,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.6912816483982991,
+      "ds": -0.015964024684199343,
+      "wins": 0,
+      "step": 250,
+      "arm": "jepa",
+      "sha": "72c8f48a650cc9d8f5533718a308346d62c174c8e248fb45d604c3a540aef939"
+    },
+    {
+      "tag": "plain_001000",
+      "n": 100,
+      "psnr": 30.213758430480958,
+      "ssim": 0.8318831622600555,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.5089531190403888,
+      "ds": -0.011717240831622136,
+      "wins": 0,
+      "step": 1000,
+      "arm": "plain",
+      "sha": "2276bcfb0a57575007c46ab7650e10f5a7f461ac94027c8b325d9092df4e09c0"
+    },
+    {
+      "tag": "jepa_001000",
+      "n": 100,
+      "psnr": 30.208057193756105,
+      "ssim": 0.8317986220121384,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.5146543557652423,
+      "ds": -0.01180178107953931,
+      "wins": 0,
+      "step": 1000,
+      "arm": "jepa",
+      "sha": "b7965058db6223edc77ced0d63db12ce77c6f05545f36165f65104d33dbec499"
+    },
+    {
+      "tag": "plain_003000",
+      "n": 100,
+      "psnr": 30.30493829727173,
+      "ssim": 0.8341157788038254,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.4177732522496173,
+      "ds": -0.0094846242878523,
+      "wins": 0,
+      "step": 3000,
+      "arm": "plain",
+      "sha": "541bd5b2cc8eb3d57df122d4e3bcdfab2029fd96b8231f1bb3d6dce0bca5a37e"
+    },
+    {
+      "tag": "jepa_003000",
+      "n": 100,
+      "psnr": 30.30118133544922,
+      "ssim": 0.8340659201145172,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.42153021407212704,
+      "ds": -0.009534482977160467,
+      "wins": 0,
+      "step": 3000,
+      "arm": "jepa",
+      "sha": "9efa40ced3f79be616244bcee74c2b9a975a6cae4a5de951613323b4bfdefd29"
+    },
+    {
+      "tag": "plain_005000",
+      "n": 100,
+      "psnr": 30.33612949371338,
+      "ssim": 0.8348590189218521,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.3865820558079669,
+      "ds": -0.008741384169825566,
+      "wins": 0,
+      "step": 5000,
+      "arm": "plain",
+      "sha": "fee746aba35196b01f40d5818414a533e82bcca1c460ad4e5787ad6a40c8ddab"
+    },
+    {
+      "tag": "jepa_005000",
+      "n": 100,
+      "psnr": 30.33234338760376,
+      "ssim": 0.8348006498813629,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.39036816191758605,
+      "ds": -0.008799753210314764,
+      "wins": 0,
+      "step": 5000,
+      "arm": "jepa",
+      "sha": "84876d508847347501eba2e15402a122429c048f2afcd056c4230331f02c69a1"
+    },
+    {
+      "tag": "plain_008000",
+      "n": 100,
+      "psnr": 30.348548011779783,
+      "ssim": 0.8352144151926041,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.37416353774156064,
+      "ds": -0.008385987899073613,
+      "wins": 0,
+      "step": 8000,
+      "arm": "plain",
+      "sha": "096346895ffee74ef0af26f84fe89922922a7e3af45a375083e4d37cb0d4a35a"
+    },
+    {
+      "tag": "jepa_008000",
+      "n": 100,
+      "psnr": 30.345356006622314,
+      "ssim": 0.8351391035318375,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.37735554289903134,
+      "ds": -0.008461299559840214,
+      "wins": 0,
+      "step": 8000,
+      "arm": "jepa",
+      "sha": "550c96f779d45e0c6d672490d8203464b3ac7eacc0aebe370a648beac6274a88"
+    }
+  ],
+  "config": {
+    "parent": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+    "blocks": 4,
+    "parameters": 181353,
+    "windows": [
+      20,
+      22,
+      24,
+      26
+    ],
+    "seed": 3418,
+    "split": "DIV2K train 0001-0800 for ranking, DIV2K valid 0801-0900 for full resolution",
+    "ranking": "mean Y PSNR over 64 LR tiles, crop 8 HR px, all 70 4-of-8 subsequences",
+    "severe_drop_db": 0.1,
+    "valid_manifest": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+    "train_manifest": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "device": "NVIDIA GeForce RTX 3090"
+  },
+  "updated": "2026-12-22T17:45:30",
+  "params": 181353,
+  "baseline_params": 296013,
+  "threshold": 0.1,
+  "lead": {
+    "keep": "1278",
+    "psnr": 32.05585479736328,
+    "delta": -1.4220383167266846
+  },
+  "screen": [
+    {
+      "keep": "1278",
+      "psnr": 32.05585479736328,
+      "delta": -1.4220383167266846
+    },
+    {
+      "keep": "1268",
+      "psnr": 31.860448837280273,
+      "delta": -1.6174428462982178
+    },
+    {
+      "keep": "1678",
+      "psnr": 31.858449935913086,
+      "delta": -1.6194403171539307
+    },
+    {
+      "keep": "1238",
+      "psnr": 31.77426528930664,
+      "delta": -1.7036240100860596
+    },
+    {
+      "keep": "1378",
+      "psnr": 31.74459457397461,
+      "delta": -1.73329758644104
+    }
+  ],
+  "severe": true,
+  "elapsed": 572.33,
+  "training": {
+    "name": "pair01",
+    "seed": 4151,
+    "batch": 8,
+    "patch": 64,
+    "steps": 8000,
+    "lr": 0.00012,
+    "head_lr": 0.0005,
+    "warmup": 100,
+    "decay": 0.996,
+    "aux": 0.005,
+    "eval": [
+      250,
+      1000,
+      3000,
+      5000
+    ],
+    "init_sha": "667b42aec403b8074154c75b1d8886943cc83392dc2b19335e3bb3144ff5f6e9",
+    "init": "cut_1278",
+    "teacher_sha": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+    "parameters": 181353,
+    "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+    "device": "NVIDIA GeForce RTX 3090",
+    "torch": "2.5.0+cu124",
+    "arms": [
+      "plain",
+      "jepa"
+    ],
+    "target": "fixed CUST-296K on complete LR; feature after long skip, avg4, LN30",
+    "mask": "four disjoint 16x16 LR blocks before context encoder, 64/256 pooled positions; visible KV only",
+    "loss": "0.25 L1 + 0.75 log Y MSE (scaled) + 0.0025 FFT on raw RGB crop. JEPA adds cosine prediction on masked positions",
+    "train": "DIV2K 800 random crops and D4 augmentation. EMA solely for reporting. Validation includes fixed correction.",
+    "endpoint": 8000,
+    "checkpoint_steps": [
+      250,
+      1000,
+      3000,
+      5000,
+      8000
+    ]
+  },
+  "loss": [
+    {
+      "step": 7950,
+      "seconds": 2157.67,
+      "lr": 1.2010829524076486e-05,
+      "plain_fit": 0.044025540351867676,
+      "plain_l1": 0.025589989498257637,
+      "plain_aux": 0.0,
+      "plain_grad": 0.016272220760583878,
+      "jepa_fit": 0.044034693390131,
+      "jepa_l1": 0.02559618093073368,
+      "jepa_aux": 0.1644815355539322,
+      "jepa_grad": 0.017402805387973785
+    },
+    {
+      "step": 8000,
+      "seconds": 2167.12,
+      "lr": 1.2000004163739305e-05,
+      "plain_fit": 0.04124221205711365,
+      "plain_l1": 0.022974567487835884,
+      "plain_aux": 0.0,
+      "plain_grad": 0.018165498971939087,
+      "jepa_fit": 0.041252486407756805,
+      "jepa_l1": 0.022983426228165627,
+      "jepa_aux": 0.16562135517597198,
+      "jepa_grad": 0.01906735822558403
+    }
+  ],
+  "peak_gib": 9.275,
+  "point": {
+    "candidates": 14,
+    "goal": 30.572711549521348
+  },
+  "extra_cfg": null,
+  "extra_loss": [],
+  "extra_valid": [],
+  "paused_result": {
+    "rows": [
+      {
+        "title": "八块原版",
+        "params": 296013,
+        "psnr": 30.722711549521346,
+        "ssim": 0.8436004030916776,
+        "delta": 0.0,
+        "n": 100
+      },
+      {
+        "title": "前四块直接截取",
+        "params": 181353,
+        "psnr": 25.12041042327881,
+        "ssim": 0.6350225433707237,
+        "delta": -5.602301126242536,
+        "n": 100
+      },
+      {
+        "title": "筛选四块直接裁剪",
+        "params": 181353,
+        "psnr": 29.439729175567628,
+        "ssim": 0.8144762897491455,
+        "delta": -1.282982373953719,
+        "n": 100
+      },
+      {
+        "title": "卷积校准",
+        "params": 181353,
+        "psnr": 30.102102756500244,
+        "ssim": 0.8292681157588959,
+        "delta": -0.6206087930211016,
+        "n": 100
+      },
+      {
+        "title": "筛选后普通微调",
+        "params": 181353,
+        "psnr": 30.348548011779783,
+        "ssim": 0.8352144151926041,
+        "delta": -0.37416353774156064,
+        "n": 100
+      },
+      {
+        "title": "校准后普通微调",
+        "params": 181353,
+        "psnr": 30.36742341995239,
+        "ssim": 0.8359016060829163,
+        "delta": -0.3552881295689532,
+        "n": 100
+      }
+    ],
+    "sha": "03f26ec0b95900b3d7d992c04ba2dae36ca1f2cc51e4ad10d7da9f1b422a41c6",
+    "paused_at": 5667,
+    "dataset": "DIV2K validation 0801 to 0900"
+  },
+  "loss_target": 0.15
+}

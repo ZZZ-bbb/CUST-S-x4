@@ -1,0 +1,120 @@
+{
+  "name": "b2",
+  "init": "b1/ema_010500.pt",
+  "seed": 11271,
+  "batch": 8,
+  "patch": 64,
+  "steps": 45000,
+  "warmup": 280,
+  "decay": 0.9985,
+  "lr": 0.00016,
+  "end": 0.08,
+  "beta2": 0.99,
+  "kd": 0.0,
+  "fft": 0.0025,
+  "l1": false,
+  "taper": 0.55,
+  "data": "stream",
+  "bias": 0.52,
+  "bank_seed": 92136,
+  "init_eval": false,
+  "eager": false,
+  "eval": [
+    3500,
+    9000,
+    16000,
+    25000,
+    34000,
+    41000
+  ],
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ]
+    ],
+    "windows": [
+      20,
+      22,
+      24,
+      26,
+      20,
+      22,
+      24,
+      26
+    ],
+    "flank": 16,
+    "group": 8,
+    "middle": "center"
+  },
+  "n": 199407,
+  "source": "6cd4fad000f19c2e21f08b07b2e9d58e62f064f03f35f7f7401d54c6e00e748f",
+  "teacher_sha": null,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+  "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+  "checkpoints": [
+    3500,
+    9000,
+    16000,
+    25000,
+    34000,
+    41000,
+    45000
+  ],
+  "train": "DIV2K 800 + Flickr2K unique 2591",
+  "extra_manifest": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+  "overlap_audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+  "sampler": "745bd3ab207c723904a75e4975bef61fce43751ea24f465a87d0d06e1dcd401d"
+}

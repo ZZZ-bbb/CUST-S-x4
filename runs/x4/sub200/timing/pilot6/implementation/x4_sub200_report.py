@@ -1,0 +1,319 @@
+"""Audit one locked final deployment and publish local, reproducible tables."""
+from pathlib import Path
+import argparse,math,shutil,hashlib
+import numpy as np
+import torch
+from x4_four_eval import tr,read,stamp,PUB,TEACHER,SHA
+from x4_sub200 import ROOT,check,setup
+from x4_sub200_hybrid import load
+from x4_sub200_speed import sources
+from x4_sub200_verify import verify,speed_details,quality
+from x4_sub200_package import TITLE
+from train_x4_sub200 import publish
+
+LABELS={'parent':'原八块','torch':'压缩版 PyTorch','parent_fast':'八块 CUDA 优化','fast':'压缩版 CUDA 优化'}
+SIZES={'720p':(320,180),'1080p':(480,270)}
+LIMIT=.15
+
+def recipe(checkpoint,transfers=None):
+    result=[]
+    path=ROOT/checkpoint
+    visited=set()
+    while path.is_file():
+        assert path not in visited
+        visited.add(path)
+        p=path.parent
+        cfg=read(p/'config.json') if (p/'config.json').is_file() else {}
+        if not cfg.get('checkpoints'):
+            if 'sample' in cfg and cfg.get('init') and cfg.get('spec',{}).get('branches'):
+                calibration=torch.load(path,map_location='cpu',weights_only=True)
+                assert calibration['info']['source']==cfg['source']==tr.digest(ROOT/cfg['init'])
+                assert calibration['info']['calibration']==tr.digest(p/'config.json')
+                assert cfg['parameters']==calibration['count'] and cfg['spec']==calibration['spec']
+                sites=cfg['sample']['source_ids']
+                assert len(sites)==len(set(sites)) and all(1<=k<=800 for k in sites)
+                assert len(sites)==cfg['sample']['fit']+cfg['sample']['diagnostic']
+                if transfers is not None:transfers.append(dict(name=p.name,source=cfg['init'],n=cfg['sample']['fit'],
+                    size=cfg['sample']['side'],sha=tr.digest(path),config=tr.digest(p/'config.json')))
+                path=ROOT/cfg['init']
+                continue
+            break
+        raw=torch.load(path,map_location='cpu',weights_only=True)
+        step=raw['info']['step']
+        valid=read(p/'valid.json')
+        best=next(r for r in valid if r['step']==step)
+        assert raw['info']['source']==cfg['source']==tr.digest(ROOT/cfg['init'])
+        assert best['sha']==tr.digest(path) and best['n']==100
+        assert cfg['train_sha']==tr.digest(tr.MAN/'train_x4.csv') and cfg['valid_sha']==tr.digest(tr.MAN/'valid_x4.csv')
+        if cfg.get('teacher_sha'):assert cfg['teacher_sha']==SHA
+        if cfg.get('extra_manifest'):assert cfg['extra_manifest']==tr.digest(tr.MAN/'flickr2k_x4_unique.csv')
+        row=dict(run=cfg['name'],init=cfg['init'],checkpoint=str(path.relative_to(ROOT).as_posix()),
+            steps=step,planned=cfg['steps'],data=cfg['data'],batch=cfg['batch'],patch=cfg['patch'],lr=cfg['lr'],end=cfg['end'],
+            bias=cfg.get('bias',0.),kd=cfg['kd'],l1=cfg['l1'],fft=cfg['fft'],beta2=cfg['beta2'],ema=cfg['decay'],
+            consistent=cfg.get('consistent',False),
+            seed=cfg['seed'],bank_seed=cfg['bank_seed'],valid=best['psnr'],sha=best['sha'])
+        if cfg['data']=='transfer':
+            assert tr.digest(ROOT/cfg['mentor']/'finished.json')==cfg['mentor_manifest']
+            assert read(ROOT/cfg['mentor']/'finished.json')['config']['source']==SHA
+            if cfg.get('focus'):
+                focus=ROOT/cfg['focus']
+                assert cfg['focus_sha']==read(focus/'checked.json')['sha']==tr.digest(focus/'finished.json')
+                pilot=read(focus/'finished.json')['config']
+                assert tr.digest(ROOT/pilot['pilot'])==pilot['pilot_sha']
+                assert pilot['n']==3391 and pilot['teacher']==SHA
+                row['focus']=pilot['pilot']
+        if cfg['data'] in ('stream','transfer'):
+            samp=read(p/'sampling.json')
+            assert samp['location_sha']==tr.digest(p/'locations.npy')
+            index=np.load(p/'locations.npy',allow_pickle=False,mmap_mode='r')[:step]
+            assert index.shape==(step,cfg['batch'],4) and index[:,:,0].min()>=0 and index[:,:,0].max()<3391
+            row['images_used']=len(np.unique(index[:,:,0]))
+        result.append(row)
+        path=ROOT/cfg['init']
+    return list(reversed(result))
+
+def audited(test_name,package_name):
+    r=verify(test_name,'test')
+    folder=ROOT/'test'/test_name
+    val=verify(r['valid'],'valid')
+    assert tr.digest(ROOT/'valid'/r['valid']/'summary.json')==r['valid_sha']
+    assert val['sha']==r['sha'] and val['mode']==r['mode']=='fast' and r['matched'] and val['matched']
+    assert val['manifest']==tr.digest(tr.MAN/'valid_x4.csv') and r['manifest']==tr.digest(tr.MAN/'test.csv')
+    assert r['n']==328 and val['n']==100 and tr.digest(TEACHER)==SHA
+    assert r['reference_repeat_error']<.0001 and val['reference_repeat_error']<.0001
+    p=ROOT/r['path']
+    net=load(p)
+    assert check(net)==r['params']<200000
+    pieces=dict(stem=check(net.core.to_feat),blocks=[check(layer) for layer in net.core.feats],head=check(net.core.head))
+    assert pieces['stem']+sum(pieces['blocks'])+pieces['head']==r['params']
+    timing=ROOT/'timing'/r['timing']
+    assert tr.digest(timing/'results.json')==r['timing_sha']
+    t=read(timing/'results.json')
+    assert t['file']==r['path'] and t['model_code']==sources(p)
+    assert t['same_kernels_ref']==r['fast_parent_code']==val['fast_parent_code']
+    assert t['params']==dict(parent=296013,parent_fast=296013,torch=r['params'],fast=r['params'])
+    assert r['speed']==speed_details(r['timing'],p,'fast')
+    assert t['device']==r['device']==val['device'] and t['rounds']>=9 and t['batch']==1 and t['dtype']=='fp32'
+    assert r['parent']==val['parent']==t['parent']==SHA
+    assert r['sha']==tr.digest(p)==t['sha']
+    for s,q in t['shapes'].items():
+        for tag,d in q.items():
+            assert all(float(v)>0 for v in d['observations'])
+            assert math.isclose(d['ms'],float(np.median(d['observations'])),abs_tol=1e-7)
+            assert math.isclose(1000/d['ms'],d['fps'],abs_tol=1e-7)
+            assert math.isclose(100*(d['fps']/q['parent_fast']['fps']-1),d['matched_gain'],abs_tol=1e-7)
+            assert math.isclose(100*(d['fps']/q['parent']['fps']-1),d['gain'],abs_tol=1e-7)
+    rows=tr.read_csv(folder/'per_image.csv')
+    assert len(set((s['dataset'],s['id']) for s in rows))==328
+    for group,cnt in r['counts'].items():
+        part=[v for v in rows if v['dataset']==group]
+        assert len(part)==cnt
+        for key in ('psnr','ssim','reference','reference_ssim','ds','delta'):
+            assert math.isclose(r['groups'][group][key],math.fsum(float(v[key]) for v in part)/cnt,abs_tol=1e-8)
+        assert abs(r['matched_groups'][group]['loss']+np.mean([float(v['delta_matched']) for v in part]))<1e-8
+    for item in rows:
+        assert abs(float(item['delta'])-float(item['psnr'])+float(item['reference']))<1e-8
+        assert abs(float(item['delta_matched'])-float(item['psnr'])+float(item['parent_fast']))<1e-8
+    for key in ('psnr','ssim','reference','reference_ssim','loss'):
+        assert abs(np.mean([u[key] for u in r['groups'].values()])-r['macro'][key])<1e-8
+    release=ROOT/'release'/package_name
+    proof=read(release/'package.json')
+    assert proof['source_sha']==r['sha']==tr.digest(release/TITLE/'model.pt')
+    assert proof['zip_sha']==tr.digest(release/(TITLE+'.zip'))
+    assert proof['params']==r['params']
+    assert len(proof['checks'])>=4 and set(k['device'] for k in proof['checks'])=={'cpu','cuda'}
+    assert all(k['byte_max_error']==0 for k in proof['checks'])
+    for k,v in t['model_code'].items():assert proof['files'][k]==v
+    return r,val,t,release,pieces,net.spec
+
+def number(d):return f"{d:.5f}"
+
+def run(a):
+    setup()
+    t,v,s,release,parts,spec=audited(a.test,a.package)
+    transfers=[]
+    fit=recipe(t['path'],transfers)
+    from x4_sub200_cost import account
+    arithmetic=account([t['path']])
+    tr.write_rows(release/'arithmetic.csv',arithmetic)
+    stages=[]
+    fields=list(dict.fromkeys(k for f in fit for k in f))
+    for f in fit:
+        stages.append({k:f.get(k,'') for k in fields})
+    if fit:tr.write_rows(release/'training.csv',stages)
+    n=t['params']
+    depth=len(spec['layers'])
+    values=s['shapes']
+    speed,acc=t['speed'],t['pooled']
+    test_rows=[dict(name=k,n=u['n'],psnr=u['psnr'],ssim=u['ssim'],base=u['reference'],loss=u['loss'],
+        ssim_ref=u['reference_ssim'],loss_same=t['matched_groups'][k]['loss'],under=u['under']) for k,u in t['groups'].items()]
+    standard=all(q['fast']['gain']>=50 for q in values.values())
+    matched=all(q['fast']['matched_gain']>=50 for q in values.values())
+    quality_ok=all(z<LIMIT for z in (v['pooled']['loss'],t['macro']['loss'],acc['loss']))
+    allsets=all(q['loss']<LIMIT for q in test_rows)
+    same_quality=all(u<LIMIT for u in [v['matched_pooled']['loss'],t['matched_pooled']['loss'],*[q['loss_same'] for q in test_rows]])
+    fair={key:{k:value['fast'][k] for k in ('fps','matched_base','matched_gain','matched_lo','matched_hi')} for key,value in values.items()}
+    audit=dict(weight=t['sha'],parent=SHA,params=n,saved=296013-n,parameter_reduction=100*(1.-n/296013),
+        calibration=transfers,matched=fair,
+        passed=dict(size=n<200000,fps_original=standard,fps_matched=matched,means=quality_ok,each=allsets,each_matched=same_quality,
+                    fps_matched_ci=all(x['matched_lo']>=50 for x in fair.values()),
+                    fps_torch=all(q['torch']['gain']>=50 for q in values.values())),
+        code=sources(ROOT/t['path']),parts=parts,spec=spec,stages=stages,timing=t['timing'],validation=t['valid'],test=t['tag'],quality=test_rows)
+    tr.atomic_json(release/'metrics.json',audit)
+    print('Results',audit['passed'],flush=True)
+    bench=[]
+    for tag,label in LABELS.items():
+        x=values['720p'][tag]
+        y=values['1080p'][tag]
+        bench.append(dict(name=label,a=x['fps'],b=y['fps'],gainA=x['gain'],gainB=y['gain'],chosen=tag=='fast'))
+    modes=spec.get('branches',['AA']*depth)
+    assert len(modes)==depth
+    n_global=sum(g=='A' for g,l in modes)
+    n_local=sum(l=='A' for g,l in modes)
+    layout=f"{depth} 个残差块，{n_global} 个聚类注意力模块，{n_local} 个局部注意力模块。"
+    windows=[p for p,(_,l) in zip(spec['windows'],modes) if l=='A']
+    title=f'CUST ×4 · {depth} 块 · {n:,} 个参数'
+    summary=f"相对 296,013 参数的原八块版减少 {296013-n:,} 个参数，降幅 {audit['parameter_reduction']:.2f}%。"
+    gain=[values[x]['fast']['matched_gain'] for x in SIZES]
+    note=f"给八块版应用相同的 CUDA 优化后，压缩版在 720p 和 1080p 的帧率变化分别为 {gain[0]:+.2f}% 和 {gain[1]:+.2f}%。"
+    text=[f'# {title}','',summary+note,'',
+      f"同一份权重在 DIV2K 验证集上的平均损失为 {v['pooled']['loss']:.5f} dB。五套标准测试集等权损失为 {t['macro']['loss']:.5f} dB，328 张逐图等权损失为 {acc['loss']:.5f} dB。"
+      f"其中 {acc['under']} 张单图损失小于 0.15 dB。",'',
+      '## 帧率与延迟','',
+      '| 输出 | 实现 | FPS | 单帧 ms | 对原八块 | 对同样优化的八块 | 增量显存 MiB |',
+      '|---|---|---:|---:|---:|---:|---:|']
+    for s0 in SIZES:
+        for tag,label in LABELS.items():
+            item=values[s0][tag]
+            text.append(f"| {s0} | {label} | {item['fps']:.3f} | {item['ms']:.3f} | {item['gain']:+.2f}% | {item['matched_gain']:+.2f}% | {item['peak_extra_mib']:.1f} |")
+    text+=['',f"设备为 {s['device']}，PyTorch {s['torch']}。全部使用单张整图 FP32，关闭 TF32。×4 输入为 320×180 或 480×270，输出分别为 1280×720、1920×1080。"
+        f"四个版本随机交错测试 {s['rounds']} 轮。每轮预热后用 CUDA 事件测量，取每轮平均耗时的中位数，FPS 等于 1000 除以毫秒耗时。"
+        "包含一次完整前向与回投影。未计入冷启动编译、窗口索引初始化、文件读写、图像编解码或 CPU 与 GPU 间的传输。训练进程未参与测速。",'']
+    if s.get('real_frames'):
+        assert s['validation']==v['manifest'] and len(set(s['real_frames']))==s['rounds']
+        text+=['每轮用一张不同的 DIV2K 验证图，从低分辨率图像中心裁出指定尺寸。四种实现使用完全相同的 RGB 输入。图片编号保存在原始测速记录中。','']
+    else:text+=['输入为固定随机种子生成、同一分辨率下各模型共享的张量。','']
+    for s0 in SIZES:
+        u=values[s0]['fast']
+        text.append(f"- {s0} 的帧率增幅对原版为 {u['gain']:+.2f}%（按轮配对重采样的 95% 区间为 {u['lo']:+.2f}% 至 {u['hi']:+.2f}%），对同样优化的八块为 {u['matched_gain']:+.2f}%（{u['matched_lo']:+.2f}% 至 {u['matched_hi']:+.2f}%）。")
+    text+=['','## 同一组图片上的画质','',
+      '| 数据 | 张数 | 原八块 PSNR | 压缩 PSNR | 损失 dB | 相对优化八块损失 | 原 SSIM | 压缩 SSIM |',
+      '|---|---:|---:|---:|---:|---:|---:|---:|']
+    def item(name,z,q,num):
+        text.append(f"| {name} | {num} | {z['reference']:.5f} | {z['psnr']:.5f} | {z['loss']:.5f} | {q:.5f} | {z['reference_ssim']:.6f} | {z['ssim']:.6f} |")
+    item('DIV2K 验证',v['pooled'],v['matched_pooled']['loss'],100)
+    for name,d in t['groups'].items():item(name,d,t['matched_groups'][name]['loss'],d['n'])
+    item('五集等权',t['macro'],np.mean([m['loss_same'] for m in test_rows]),'5 组')
+    item('逐图等权',acc,t['matched_pooled']['loss'],328)
+    text+=['',
+      f"损失按八块 PSNR 减压缩版 PSNR 计算，负值表示提升。逐图平均损失的分层配对重采样 95% 区间为 {acc['lo']:.5f} 至 {acc['hi']:.5f} dB。单图损失的第 90 百分位为 {acc['p90']:.5f} dB。"
+      f"平均值不保证所有图片都低于阈值。逐图 CSV 中 delta 是压缩版减八块版，符号与这里的损失相反。",'',
+      '经典双三次 ×4。输入为对齐的 LR，每张整图独立处理。RGB 裁至有效范围并四舍五入为 8 位，转换到 BT.601 Y 通道，去掉高分辨率四边各 4 像素。计算逐图 PSNR、SSIM 后平均。'
+      '五集等权给各数据集相同权重，逐图等权给每张图相同权重。DIV2K 0801–0900 仅用于验证。五个测试集使用冻结后的部署权重。原八块版逐图重跑并与存档复核。'
+      '训练源文件的 LR 和 HR 哈希均与测试文件分开核对。','',
+      '## 模型与训练','',
+      f"输入卷积 {parts['stem']:,}，各主块分别为 "+'、'.join(f"{k:,}" for k in parts['blocks'])+f"，上采样头 {parts['head']:,}。合计 {n:,} 个独立稠密 FP32 参数。没有其他持久权重缓冲区。"
+      +layout+f"使用的局部窗口边长依次为 {windows}，两次 PixelShuffle 各放大两倍。一个模型单次前向，保留一次有界回投影。",'',
+      '训练和选型不使用 JEPA 或生成图片。使用图像级损失与真实成对超分数据。轻量解码器在压缩前学习原有模型的输出。'
+      '部署时不需要教师。加速版和 PyTorch 版共享参数，浮点运算顺序会改变少量离散聚类分配，因此画质单独用测速的 CUDA 版复测。','']
+    notes=[f"第 {j} 块" for j in spec.get('no_lth',[])]
+    if notes:
+        text+=['为减少局部计算，'+'、'.join(notes)+'省略多尺度误差细化分支。','']
+    if spec.get('transient'):
+        text+=['在含 CP 分解的层上，CUDA 版每帧将分解因子合成为一个临时 3×3 卷积核。合成用时和卷积计算均计入，推理不跨帧保存展开后的卷积核。','']
+    for entry in transfers:
+        text+= [f"结构校准 {entry['name']} 从 {entry['source']} 继承保留的层。在 DIV2K 训练集的 {entry['n']} 张独立图像上各取一个 {entry['size']}×{entry['size']} 输入块，用带正则项的最小二乘法重新拟合中间卷积。",'']
+    text+=['| 主块 | 聚类分支 | 局部分支 | 中间卷积 | 窗口边长 | 常规重叠宽度 | 参数 |',
+           '|---|---|---|---|---:|---:|---:|']
+    def branch_label(code,width):
+        return {'A':f'注意力 + FFN {width}','F':f'FFN {width}','X':'省略'}[code]
+    for i,(a1,a2,r1,r2) in enumerate(spec['layers']):
+        fun='完整 3×3' if r1==r2==30 else f'中心卷积 + CP 秩 {r1}' if r1>30 else f'Tucker {r1}×{r2}'
+        overlap=spec.get('overlap',[2]*depth)[i]
+        g,l=modes[i]
+        side=spec['windows'][i] if l=='A' else '—'
+        text.append(f"| {i+1} | {branch_label(g,a1)} | {branch_label(l,a2)} | {fun} | {side} | {overlap if l=='A' else '—'} | {parts['blocks'][i]:,} |")
+    text+=['','表中重叠宽度针对内部规则窗口。最外侧的窗口可能平移，以覆盖图像边界。','']
+    text+=['### 主要乘加运算估算','','| 输出 | 原八块 GMAC | 压缩版 GMAC | 减少 |','|---|---:|---:|---:|']
+    for parent,student in zip(arithmetic[::2],arithmetic[1::2]):
+        text.append(f"| {parent['output']}p | {parent['mac']/1e9:.3f} | {student['mac']/1e9:.3f} | {student['reduction']:.2f}% |")
+    text+=['','按张量形状估算卷积、线性投影和注意力矩阵的稠密乘加次数。包括填充、重叠区域和掩码内外的注意力计算，未计入排序、归一化、激活、插值和内存传输等操作。[分项估算](arithmetic.csv) 与实际耗时分别列出。','','### 训练阶段','']
+    for stage in stages:
+        text.append(f"- {stage['run']} 使用 {stage['data']} 采样，选取第 {stage['steps']:,} 步 EMA。输入图块 {stage['patch']}×{stage['patch']}，批量 {stage['batch']}，峰值学习率 {stage['lr']:.6g}，输出蒸馏系数 {stage['kd']:.3g}。")
+        if stage.get('focus'):
+            text.append(f"  从 {stage['focus']} 与原八块在 3,391 张训练图的亮度误差中计算局部差距，{stage['bias']:.0%} 的裁剪优先取差距较大的区域。其余均匀随机抽取。")
+        if stage.get('consistent'):
+            text.append("  本阶段训练时也使用部署时的有界回投影。")
+    text+=['','tiles 为 DIV2K 训练图块，div 为 DIV2K 整图随机裁剪。stream、mixed、detailed 与 transfer 使用 DIV2K 800 张与去重 Flickr2K 2,591 张。stream 从完整配对图像滚动采样。transfer 额外使用原八块模型在完整训练图上的亮度输出，优先采样能从细节重建中获益的区域。','',
+       '## 文件与复核','',
+       '- [推理包](CUST-Sub200-x4.zip) 包含权重、独立推理和测速代码。',
+       '- [逐图评分](per_image.csv)、[帧率与耗时](fps.csv)、[原始测速轮次](timing.json)、[测试记录](test.json)、[验证记录](validation.json)。',
+       f"- 压缩模型 SHA-256 为 {t['sha']}。",
+       f"- 原八块 SHA-256 为 {SHA}。",
+       f"- 打包后在隔离目录用 CPU 与 CUDA 各执行两例，导出 PNG 与相应项目内实现逐像素一致。"]
+    (release/'report.md').write_text('\n'.join(text)+'\n',encoding='utf8')
+    copies={'per_image.csv':ROOT/'test'/a.test/'per_image.csv','validation.csv':ROOT/'valid'/t['valid']/'per_image.csv',
+            'test.json':ROOT/'test'/a.test/'summary.json','validation.json':ROOT/'valid'/t['valid']/'summary.json',
+            'fps.csv':ROOT/'timing'/t['timing']/'fps.csv','timing.json':ROOT/'timing'/t['timing']/'results.json'}
+    for filename,src in copies.items():
+        shutil.copyfile(src,release/filename)
+        assert tr.digest(src)==tr.digest(release/filename)
+    if getattr(a,'strict',False):
+        assert all((standard,matched,quality_ok)),audit['passed']
+    if a.publish:
+        assert standard and quality_ok
+        folder=PUB.parent/'sub200'
+        folder.mkdir(exist_ok=True)
+        links={}
+        for id_,fn in [('subZip',TITLE+'.zip'),('subCSV','per_image.csv'),('subFPS','fps.csv')]:
+            tmp=folder/(fn+'.tmp')
+            shutil.copyfile(release/fn,tmp)
+            tmp.replace(folder/fn)
+            assert tr.digest(folder/fn)==tr.digest(release/fn)
+            links[id_]='/samples/sub200/'+fn
+        local={}
+        if a.local:
+            # Older running dashboard versions serve JSON and display assets.
+            # Show a local path to the model and let the UI export the score tables.
+            links={}
+            tables={}
+            for key,filename in [('subCSV','per_image.csv'),('subFPS','fps.csv')]:
+                rows=tr.read_csv(release/filename)
+                assert not any(any(sym in value for sym in (',','\n','\r','"')) for row in rows for value in row.values())
+                tables[key]=dict(filename=filename,columns=list(rows[0]),data=[list(row.values()) for row in rows])
+            tr.atomic_json(folder/'tables.json',tables)
+            local=dict(directory=str(release.resolve()),archive=TITLE+'.zip',scores='/samples/sub200/tables.json')
+        live=dict(name=a.test,stage='ready',n=n,blocks=depth,title='×4 超分部署版',step=328,steps=328,unit=' 张',
+                  description=summary+layout+f"冻结部署权重后，DIV2K 验证损失为 {v['pooled']['loss']:.5f} dB。",
+                  notes=f"{acc['under']} / 328 张图片的单图损失小于 0.15 dB。帧率可分别与两种八块实现对比。"+note+
+                  " RTX 3090，单张 FP32 整图前向，预热后计时，不含读写和编解码。",
+                  speed=speed,matched=fair,test=dict(pooled=acc['loss'],macro=t['macro']['loss'],groups=test_rows,
+                      under=acc['under'],p90=acc['p90'],lo=acc['lo'],hi=acc['hi']),
+                  bench=bench,download=links,local=local)
+        if getattr(a,'compare',None):
+            assert a.compare.isidentifier() and a.compare!=a.package
+            other=ROOT/'release'/a.compare
+            old=read(other/'public.json')
+            sums=read(other/'sha256.json')
+            assert old['stage']=='ready' and all(tr.digest(other/k)==u for k,u in sums.items())
+            before=read(other/'test.json')
+            assert before['parent']==t['parent'] and before['manifest']==t['manifest']
+            assert before['n']==t['n'] and before['sha']!=t['sha']
+            prior=read(other/'timing.json')
+            assert prior['real_frames']==s['real_frames'] and prior['device']==s['device'] and not prior['tf32']
+            live['compare']={k:old[k] for k in ['name','n','test','speed','local','bench','blocks']}
+            live['compare']['matched']={key:{k:value['fast'][k] for k in ('fps','matched_base','matched_gain','matched_lo','matched_hi')} for key,value in prior['shapes'].items()}
+        publish(**live)
+        tr.atomic_json(release/'public.json',read(ROOT/'live.json'))
+    tr.atomic_json(release/'sha256.json',{p.name:tr.digest(p) for p in release.iterdir() if p.is_file() and p.name!='sha256.json'})
+    print('Report',release/'report.md',flush=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('test')
+    p.add_argument('package')
+    p.add_argument('--publish',action='store_true')
+    p.add_argument('--strict',action='store_true',help='Require 50% against both original and matched CUDA baselines')
+    p.add_argument('--compare',help='Additional verified release for the dashboard')
+    p.add_argument('--local',action='store_true',help='Show the existing local output folder in the dashboard')
+    run(p.parse_args())

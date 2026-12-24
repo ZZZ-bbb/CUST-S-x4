@@ -1,0 +1,41 @@
+{
+  "scale": 4,
+  "params": {
+    "J": 309213,
+    "EMA": 309213,
+    "CUST": 309213,
+    "RLFN": 317218,
+    "IMDN": 715176,
+    "PLKSR-tiny": 2370544
+  },
+  "hashes": {
+    "J": "b6ba1427927d0da9d9032616dd195294d4ffe0bb1e596fffeb9f84a61dac647f",
+    "EMA": "0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29",
+    "CUST": "0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29",
+    "RLFN": "ca81b7757708ce749ac3766589690db6c2729961d026c0137e7659924ec36622",
+    "IMDN": "e660c38221147217a136debeb99eb304d62d9c0f73ac421ed66281b619719714",
+    "PLKSR-tiny": "5dd06179ca2190439577348409f181c61dc9fd6c46c08500b2fab2eddd56300a"
+  },
+  "counts": {
+    "Set5": 5,
+    "Set14": 14,
+    "BSD100": 100,
+    "Urban100": 100,
+    "Manga109": 109
+  },
+  "split": {
+    "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+    "test_sha": "887cb63c0bcc8ae85bd9ea8747f32ea737c18432e4ba09d3d896a62d54bda3c1"
+  },
+  "keys": {
+    "J": "params",
+    "EMA": "params_ema",
+    "CUST": "params"
+  },
+  "precision": "FP32, no TF32",
+  "ensemble": false,
+  "metric": "8-bit RGB, shave 4, Y PSNR and 11x11 sigma 1.5 SSIM, float64",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124"
+}

@@ -1,0 +1,19 @@
+{
+  "n": 328,
+  "per_image_sha": "dab18433ae51d565af3b9fa991a4eac340640fedf189ddbf4cf1f377873e4066",
+  "keys": [
+    "J",
+    "EMA",
+    "CUST",
+    "RLFN",
+    "IMDN",
+    "PLKSR-tiny"
+  ],
+  "metric_checks": 60,
+  "max_psnr_error": 3.1774124238381773e-06,
+  "max_ssim_error": 1.5248233070641604e-06,
+  "test_files_checked": 656,
+  "div2k_file_hash_overlap": 0,
+  "original_replay": 5,
+  "peak_bytes": 444028928
+}

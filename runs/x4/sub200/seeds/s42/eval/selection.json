@@ -1,0 +1,84 @@
+{
+  "schema": "cust-s-x4-replicas-v1",
+  "seed": 42,
+  "weights_sha": "6e777deea58396460fc4be0b5b7944a81793eb3af5bfcb87c5ed5e8f73490368",
+  "tensor_sha": "b3e8306b2d6c0e30ccbb9badb5ef11c41bb45996c13ebbeea1358313139ff09e",
+  "stages": {
+    "b1": {
+      "seed": 42,
+      "bank_seed": 3297503913,
+      "step": 10500,
+      "sha": "5d615365f2fa822d777e5689d52e21fe17fc374799ef6bb0b1998d3d63ff636b",
+      "config_sha": "1a05285ee36c59f05d24bb39c176a0030d9f3e29b90368b5ba94788e9b9d799f"
+    },
+    "b2": {
+      "seed": 653541292,
+      "bank_seed": 3619999978,
+      "step": 41000,
+      "sha": "8d3ef8a171ac9601e3c60b387cd0918b558d0c64a1f1aa410e0325c4057eddc1",
+      "config_sha": "51796497b4ea7d0757044541fb4577da128ff519103d19fe858d5f77b035a7f0"
+    },
+    "rt": {
+      "seed": 2566508453,
+      "bank_seed": 1798296771,
+      "step": 20000,
+      "sha": "ea8bc658cb40587192cec0902df08e310ce603592fa0352977a627b6afd4feec",
+      "config_sha": "d5de2c4aee0056e0626ebb2c6c7de148f559ff2318a3ca1096d6a5cc788ac2a4"
+    },
+    "r2": {
+      "seed": 2327074133,
+      "bank_seed": 1546192473,
+      "step": 110000,
+      "sha": "1aaa8f439258f1abbc386081cb53bd26e710566653ac8b9f7128e2c189c64c70",
+      "config_sha": "882170ab9a80cb3f133ae54088a369846cda89feab04adb373e01e79c83d55c3"
+    },
+    "r3": {
+      "seed": 1440169143,
+      "bank_seed": 1756531960,
+      "step": 50000,
+      "sha": "df9cba50578437eb5b34b6a55679d1677bf9a1fc6a200cef5b5b4442d99a8458",
+      "config_sha": "548bfc169f01b5081c85535f4384ef3d7039ba491468ccec8073e2bd6ca730d9"
+    },
+    "r4t": {
+      "seed": 3753837301,
+      "bank_seed": 4176304414,
+      "step": 18000,
+      "sha": "a49b8c70d720f03ab577675a6ef9dffb65d9a009300901bbbc1feaf609f72355",
+      "config_sha": "2856397edce0d25247b5abe9121141bbc823a096c9d2eee88e056285f201df42"
+    }
+  },
+  "protocol_sha": "48fad74ed3bbcdadcec55a4c2450a6e35b1495d7e276bb8035da4f5a21c8c3ed",
+  "freeze_sha": "59c205eef6e5d5bb5364df869b639e2763697a7f3c90f2968993a2b8c9793290",
+  "parent": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "baseline_sha": "43b6238dda2ed0ab0266054c134cd7a3d2d1be8f9077c7b17914c5aab0381dd7",
+  "manifest": "887cb63c0bcc8ae85bd9ea8747f32ea737c18432e4ba09d3d896a62d54bda3c1",
+  "model_code": {
+    "x4_sub200.py": "17bb9482337b1ca9932f2a277a59878f9145149eea650e3f05658bdbc0b7824a",
+    "x4_sub200_fast.py": "48bc1dc946b9b4c5e6dc43af823ee2694a3217931fa561bc22a0e8695a02e5f3",
+    "x4_sub200_cuda.py": "a67a0a94e2ad9aea13d6b44a0d2768ad95be70a48c8b9490ad0442795f931822",
+    "x4_sub200.cu": "6a79e49cfe14f56b506f90dd7a697fd03acc05b08bff1eb8cdf9323be9b7bcda",
+    "x4_sub200_joint.py": "e967cd7711756bce4ded085951596cb68f3496fad4ce6c7ac4dd70de3696c266",
+    "x4_sub200_joint.cu": "a19554904a805d5a45dda784e809bad4e3b568d11600eba36411c958b8857f97",
+    "x4_sub200_ffn.cu": "47560d43b865fb189a26d19d753a10012ad674f3a3c5093bca3d97894cb6408b",
+    "x4_sub200_hybrid.py": "fb444e369aa67eb212b7430ff98e12831bf0657785e1e76afd495c0cbaacd93b",
+    "x4_sub200_partition.py": "f8326a4288ee2dbdac809e9bceeed3d035c5b0f979b631e2f3fc55ccbd57386e",
+    "x4_sub200_routes.py": "b7f28d12b42bcb8bd77995a8612a3aada3431edee0bada1370693a344c573442",
+    "x4_sub200_routes_fast.py": "87ac92cb2b53093b74c146bb9bf52141d590eff92619901658b6fcda9bc2c96f"
+  },
+  "metric_code": {
+    "x4_benchmark.py": "8b5b69c8923b60e2401800413fb8ab089353bce7d188babb81abcbfbb8a2a02d",
+    "audit_bicubic.py": "fd374a9a376232d232cee51eac369ed771ee16f8acaa1f5d7c10664f0cee0ae3",
+    "sr_data.py": "ae16b7cf187bcde35c9bf1ac301d89f660e9890498352167924e70f17352c030"
+  },
+  "mode": "fast",
+  "dtype": "FP32",
+  "tf32": false,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "params": 198873,
+  "train_counts": {
+    "train_x4.csv": 800,
+    "valid_x4.csv": 100,
+    "flickr2k_x4_unique.csv": 2591
+  }
+}

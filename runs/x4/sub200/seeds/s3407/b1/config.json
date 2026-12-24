@@ -1,0 +1,110 @@
+{
+  "name": "b1",
+  "init": "cal8c/initial.pt",
+  "seed": 3407,
+  "batch": 6,
+  "patch": 64,
+  "steps": 10500,
+  "warmup": 80,
+  "decay": 0.997,
+  "lr": 0.00022,
+  "end": 0.1,
+  "beta2": 0.99,
+  "kd": 0.35,
+  "fft": 0.0025,
+  "l1": false,
+  "taper": 0.55,
+  "data": "tiles",
+  "bank_seed": 3132218859,
+  "init_eval": false,
+  "eager": false,
+  "eval": [
+    600,
+    2500,
+    6000
+  ],
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ]
+    ],
+    "windows": [
+      20,
+      22,
+      24,
+      26,
+      20,
+      22,
+      24,
+      26
+    ],
+    "flank": 16,
+    "group": 8,
+    "middle": "center"
+  },
+  "n": 199407,
+  "source": "669b725ee63d7e9e9e94447d679fd177935fc7c0af54c34b1ab835e84609ea33",
+  "teacher_sha": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+  "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+  "checkpoints": [
+    600,
+    2500,
+    6000,
+    10500
+  ],
+  "train": "DIV2K 800 train"
+}

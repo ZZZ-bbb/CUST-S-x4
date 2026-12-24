@@ -1,0 +1,86 @@
+{
+  "sha256": "52cff832d565b6ceb10311d2d0b37fb276a6cd2e88a041ce9dec91618bac2edf",
+  "parameters": 199407,
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ]
+    ],
+    "windows": [
+      20,
+      22,
+      24,
+      26,
+      20,
+      22,
+      24,
+      26
+    ],
+    "flank": 16,
+    "group": 8,
+    "middle": "center"
+  },
+  "model_code": {
+    "x4_sub200.py": "17bb9482337b1ca9932f2a277a59878f9145149eea650e3f05658bdbc0b7824a",
+    "x4_sub200_fast.py": "48bc1dc946b9b4c5e6dc43af823ee2694a3217931fa561bc22a0e8695a02e5f3",
+    "x4_sub200_cuda.py": "a67a0a94e2ad9aea13d6b44a0d2768ad95be70a48c8b9490ad0442795f931822",
+    "x4_sub200.cu": "6a79e49cfe14f56b506f90dd7a697fd03acc05b08bff1eb8cdf9323be9b7bcda",
+    "x4_sub200_joint.py": "e967cd7711756bce4ded085951596cb68f3496fad4ce6c7ac4dd70de3696c266",
+    "x4_sub200_joint.cu": "a19554904a805d5a45dda784e809bad4e3b568d11600eba36411c958b8857f97",
+    "x4_sub200_ffn.cu": "47560d43b865fb189a26d19d753a10012ad674f3a3c5093bca3d97894cb6408b"
+  },
+  "torch": "2.5.0+cu124",
+  "precision": "FP32",
+  "tf32": false
+}

@@ -1,0 +1,83 @@
+{
+  "sha256": "9ec461dbde0f4cdceb1e863a09c7250d79878d62798a023ad7783a6eaf2ea174",
+  "parameters": 199407,
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ]
+    ],
+    "windows": [
+      20,
+      22,
+      24,
+      26,
+      20,
+      22,
+      24,
+      26
+    ],
+    "flank": 16,
+    "group": 8,
+    "middle": "center"
+  },
+  "model_code": {
+    "x4_sub200.py": "b1a00b9851a5be8dff6d836370d29592afa27175a3c5d840096be2a3b257fcfa",
+    "x4_sub200_fast.py": "8462e3faae60837715a08aa6bf893543e1f986e7855052a289613eabe0d1ed31",
+    "x4_sub200_cuda.py": "a67a0a94e2ad9aea13d6b44a0d2768ad95be70a48c8b9490ad0442795f931822",
+    "x4_sub200.cu": "5bf5d78b9e0ed12500e3d6d86e92fd7652fb2da380af7f0f3b3fefc5a54d2baf"
+  },
+  "torch": "2.5.0+cu124",
+  "precision": "FP32",
+  "tf32": false
+}

@@ -1,0 +1,14 @@
+# Python 3.11. Choose torch/torchvision for the target CUDA version first.
+-r requirements-figures.txt
+torch==2.5.0
+torchvision==0.20.0
+opencv-python==4.11.0.86
+Pillow>=10.2
+psutil>=5.9
+scipy>=1.11
+requests>=2.31
+timm==1.0.32
+einops==0.8.1
+PyYAML>=6.0
+safetensors>=0.4
+# Historical DINO experiments also use transformers and separately licensed weights.

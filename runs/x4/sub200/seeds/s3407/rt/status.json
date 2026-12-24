@@ -1,0 +1,288 @@
+{
+  "name": "rt",
+  "stage": "complete",
+  "step": 20000,
+  "steps": 20000,
+  "n": 198873,
+  "blocks": 8,
+  "val": [
+    {
+      "tag": "ema_002500",
+      "n": 100,
+      "psnr": 30.58908987045288,
+      "ssim": 0.8404041963815689,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.13362167906846495,
+      "ds": -0.00319620671010877,
+      "wins": 0,
+      "step": 2500,
+      "sha": "1de438a9e639c9f2a3a8d8a358ea1e32518ab7c2093e9aab34cb5b6a5a9fe378",
+      "under": 68,
+      "top25": 0.2509096331004491
+    },
+    {
+      "tag": "ema_006000",
+      "n": 100,
+      "psnr": 30.60990739822388,
+      "ssim": 0.8409418046474457,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.11280415129746885,
+      "ds": -0.002658598444232,
+      "wins": 2,
+      "step": 6000,
+      "sha": "53f2ac809c54032c3a1f980ae4a168ff58c7d8b960b601213b4f695460ca86b4",
+      "under": 79,
+      "top25": 0.2194665331248632
+    },
+    {
+      "tag": "ema_010000",
+      "n": 100,
+      "psnr": 30.613651332855223,
+      "ssim": 0.8410303628444672,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.10906021666612119,
+      "ds": -0.0025700402472105155,
+      "wins": 2,
+      "step": 10000,
+      "sha": "0037ac03f44658bd88ca4cc59d3e2068da902ce238d41f71a619603400d6ac22",
+      "under": 83,
+      "top25": 0.21202993339341789
+    },
+    {
+      "tag": "ema_015000",
+      "n": 100,
+      "psnr": 30.623059158325194,
+      "ssim": 0.8412746435403824,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.09965239119615049,
+      "ds": -0.0023257595512952934,
+      "wins": 2,
+      "step": 15000,
+      "sha": "26f6dfe04dd9457717b115cf1df5dd7bf112114bc813867500b5e99753d0fc54",
+      "under": 86,
+      "top25": 0.19043020194810537
+    },
+    {
+      "tag": "ema_020000",
+      "n": 100,
+      "psnr": 30.62568500518799,
+      "ssim": 0.8414513504505158,
+      "reference": 30.722711549521346,
+      "ssim_ref": 0.8436004030916776,
+      "delta": -0.09702654433335751,
+      "ds": -0.0021490526411619315,
+      "wins": 2,
+      "step": 20000,
+      "sha": "7169989aff665569b1b27b28b85106095dea379cdd7658ad6d292e320f235b86",
+      "under": 87,
+      "top25": 0.18675130790513664
+    }
+  ],
+  "losses": [
+    {
+      "step": 19900,
+      "seconds": 1479.3,
+      "lr": 1.6009060995048146e-05,
+      "fit": 0.046330809593200684,
+      "l1": 0.027680788189172745,
+      "kd": 0.005738631822168827,
+      "loss": 0.04633311182260513,
+      "norm": 0.028990253806114197
+    },
+    {
+      "step": 20000,
+      "seconds": 1486.3,
+      "lr": 1.60000008882644e-05,
+      "fit": 0.04704738035798073,
+      "l1": 0.028377722948789597,
+      "kd": 0.0056235468946397305,
+      "loss": 0.047047700732946396,
+      "norm": 0.028156254440546036
+    }
+  ],
+  "elapsed": 1501.99,
+  "peak": 2.69,
+  "cfg": {
+    "name": "rt",
+    "init": "seeds/s3407/rma5/initial.pt",
+    "seed": 3037716423,
+    "batch": 8,
+    "patch": 64,
+    "steps": 20000,
+    "warmup": 200,
+    "decay": 0.998,
+    "lr": 0.00016,
+    "end": 0.1,
+    "beta2": 0.99,
+    "kd": 0.7,
+    "fft": 0.0025,
+    "l1": false,
+    "transition": 5300,
+    "taper": 0.5,
+    "data": "transfer",
+    "mentor": "mentor",
+    "secondary": "sstbank",
+    "secondary_rate": 0.4,
+    "focus": "focus6",
+    "bias": 0.48,
+    "bank_seed": 3237561079,
+    "init_eval": false,
+    "eager": false,
+    "eval": [
+      2500,
+      6000,
+      10000,
+      15000
+    ],
+    "spec": {
+      "head": [
+        36,
+        18,
+        12
+      ],
+      "layers": [
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          41,
+          41
+        ],
+        [
+          48,
+          48,
+          30,
+          30
+        ]
+      ],
+      "windows": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "flank": 0,
+      "group": 8,
+      "middle": "center",
+      "branches": [
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "AA"
+      ],
+      "overlap": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "no_lth": [
+        4,
+        7,
+        8
+      ],
+      "transient": true,
+      "partition": [
+        "col2",
+        "row2",
+        "full",
+        "col2",
+        "row2",
+        "row2",
+        "full",
+        "full"
+      ],
+      "routes": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "n": 198873,
+    "source": "4a8e00ce44c8d652bc90d055e192f0449ee8cd4f7ddfd60e8d0a962dfeec4198",
+    "teacher_sha": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+    "device": "NVIDIA GeForce RTX 3090",
+    "torch": "2.5.0+cu124",
+    "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+    "checkpoints": [
+      2500,
+      6000,
+      10000,
+      15000,
+      20000
+    ],
+    "train": "DIV2K 800 + Flickr2K unique 2591",
+    "fade_code": "875d9b6a571629f79d342c5f5e5ea252201b7c34f30d3957328be80630d15515",
+    "transition_start": {
+      "source": "seeds/s3407/b2/ema_041000.pt",
+      "source_sha": "73206fa1d167cf3aa77dead98e20fc713f4ee9d85567d65a55570e5591d94cb6",
+      "calibration": "986326a7059fc5aa9987c29821f99198f9ffae1905e6516ebbf074a35a977662"
+    },
+    "transition_code": "39fc0dd8d1de76d40968025ae67162508b863e902ef60017a75cd696122daaf9",
+    "focus_sha": "d60c9cf7da1a6a8829f9f2cf4e4d9028f018ec920003332bb1600a7ed32593e1",
+    "focus_sampler": "cc596f066704568d9c5a5826633d0914f827fbeac1a6ee0a6a91f73ed5736464",
+    "secondary_sha": "c8b66d946fa762b3b7fab9da400c44b330ac3782e830ec7ab7e8e44533f3612e",
+    "secondary_sampler": "1b8b7b121e86fcca564bcd8c223ba433314401a0e1483ff4939e91f3012accd9",
+    "extra_manifest": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+    "overlap_audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+    "sampler": "8f1cbb60680d30492de8e68c4d7117dca59c5341c36e8f95d66ce2d710f445d6",
+    "mentor_manifest": "3b07ef32625849ae3d6521c85f79cc0520fa2c640bd1c76ea017407d0785c3f7"
+  }
+}

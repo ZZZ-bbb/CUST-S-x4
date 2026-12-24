@@ -1,0 +1,172 @@
+{
+  "name": "r3",
+  "init": "seeds/s42/c3p/initial.pt",
+  "seed": 1440169143,
+  "batch": 2,
+  "patch": 128,
+  "steps": 50000,
+  "warmup": 390,
+  "decay": 0.9988,
+  "lr": 6e-05,
+  "end": 0.05,
+  "beta2": 0.99,
+  "kd": 0.0,
+  "fft": 0.00125,
+  "l1": false,
+  "consistent": true,
+  "taper": 0.55,
+  "data": "transfer",
+  "mentor": "mentor",
+  "structure": "structcheck",
+  "bias": 0.41,
+  "bank_seed": 1756531960,
+  "init_eval": false,
+  "eager": false,
+  "eval": [
+    3000,
+    9000,
+    18000,
+    29500,
+    41000,
+    47500
+  ],
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ]
+    ],
+    "windows": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "flank": 0,
+    "group": 8,
+    "middle": "center",
+    "branches": [
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA"
+    ],
+    "overlap": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "no_lth": [
+      4,
+      7,
+      8
+    ],
+    "transient": true,
+    "partition": [
+      "full",
+      "shift_7_12",
+      "shift_11_3",
+      "shift_8_8",
+      "shift_4_12",
+      "shift_12_4",
+      "shift_0_8",
+      "shift_8_0"
+    ],
+    "routes": [
+      1,
+      1,
+      1,
+      1,
+      5,
+      5,
+      7,
+      7
+    ]
+  },
+  "n": 198873,
+  "source": "4051e869e9f69a68d7d14a4dcbdcac26fcaac8095c2347ecb8d6fdaef7c45f9f",
+  "teacher_sha": null,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+  "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+  "checkpoints": [
+    3000,
+    9000,
+    18000,
+    29500,
+    41000,
+    47500,
+    50000
+  ],
+  "train": "DIV2K 800 + Flickr2K unique 2591",
+  "structure_sha": "174927ac12ed9a63d39d219e87053c02cccb5d690c9b01a710686d639308562b",
+  "structure_sampler": "60d81e3732ae0c1be9a2d0951d148fb7c971f8165b942988beb678d916ec481f",
+  "extra_manifest": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+  "overlap_audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+  "sampler": "8f1cbb60680d30492de8e68c4d7117dca59c5341c36e8f95d66ce2d710f445d6",
+  "mentor_manifest": "3b07ef32625849ae3d6521c85f79cc0520fa2c640bd1c76ea017407d0785c3f7"
+}

@@ -1,0 +1,76 @@
+{
+  "params": 691623,
+  "sha": {
+    "models/build.py": "2aa1f651315228ed8c425de23941b6ae202b3d75e82613b5b78aa32622736bac",
+    "models/graphene.py": "351e78c8a4676fe8126574ae9fd0fcf7b040e023878efd8ab773f794fc86d180",
+    "configs/graphene-lightweight_x4.json": "906629ef7dcf4a8c2173be3476f7ec513b8b1267930f81507a31eca7ba93093f",
+    "graphene-lightweight_x4.pth": "1785a0fe77376b7699593deef0ab8a0fa02961a86ed57dd6c987836f3546ee44"
+  },
+  "rev": "a39752466e6244b9f80a6abd33d7297795baa9b7",
+  "rows": 328,
+  "per_image_sha": "008d3b1826ecabdfda30fd0919257fa1734a9ecbd7ecac359d1d3cc4b3a832c4",
+  "checks": [
+    {
+      "dataset": "Set5",
+      "id": "baby",
+      "abs_psnr": 1.2744367978712035e-06,
+      "abs_ssim": 5.504370723663499e-07
+    },
+    {
+      "dataset": "Set5",
+      "id": "woman",
+      "abs_psnr": 4.7066719588428896e-07,
+      "abs_ssim": 8.865967722204715e-07
+    },
+    {
+      "dataset": "Set14",
+      "id": "baboon",
+      "abs_psnr": 8.051248023832613e-07,
+      "abs_ssim": 1.3643779912531073e-06
+    },
+    {
+      "dataset": "Set14",
+      "id": "zebra",
+      "abs_psnr": 4.2879192818645606e-07,
+      "abs_ssim": 1.3380904817505979e-06
+    },
+    {
+      "dataset": "BSD100",
+      "id": "101085",
+      "abs_psnr": 9.953411463925477e-07,
+      "abs_ssim": 9.268942813278613e-07
+    },
+    {
+      "dataset": "BSD100",
+      "id": "97033",
+      "abs_psnr": 1.3773708076314506e-06,
+      "abs_ssim": 1.1266712667268308e-06
+    },
+    {
+      "dataset": "Urban100",
+      "id": "img001",
+      "abs_psnr": 6.652592112743605e-07,
+      "abs_ssim": 1.2617982254603533e-06
+    },
+    {
+      "dataset": "Urban100",
+      "id": "img100",
+      "abs_psnr": 1.7471244184719126e-06,
+      "abs_ssim": 6.400451237897897e-07
+    },
+    {
+      "dataset": "Manga109",
+      "id": "ARMS",
+      "abs_psnr": 5.474740127908717e-07,
+      "abs_ssim": 4.413570727779259e-07
+    },
+    {
+      "dataset": "Manga109",
+      "id": "YumeiroCooking",
+      "abs_psnr": 4.798071486789013e-07,
+      "abs_ssim": 1.3492637218615045e-07
+    }
+  ],
+  "seconds": 91.59,
+  "peak_bytes": 637238784
+}

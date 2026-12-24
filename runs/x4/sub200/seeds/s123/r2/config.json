@@ -1,0 +1,177 @@
+{
+  "name": "r2",
+  "init": "seeds/s123/rt/ema_020000.pt",
+  "seed": 3730079136,
+  "batch": 8,
+  "patch": 64,
+  "steps": 110000,
+  "warmup": 360,
+  "decay": 0.9986,
+  "lr": 0.00013,
+  "end": 0.06,
+  "beta2": 0.99,
+  "kd": 0.7,
+  "fft": 0.0025,
+  "l1": false,
+  "taper": 0.43,
+  "data": "transfer",
+  "mentor": "mentor",
+  "secondary": "sstbank",
+  "secondary_rate": 0.42,
+  "focus": "focus6",
+  "bias": 0.48,
+  "bank_seed": 2108578763,
+  "init_eval": false,
+  "eager": false,
+  "eval": [
+    5000,
+    16000,
+    32000,
+    52000,
+    72000,
+    91000,
+    103000
+  ],
+  "spec": {
+    "head": [
+      36,
+      18,
+      12
+    ],
+    "layers": [
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        41,
+        41
+      ],
+      [
+        48,
+        48,
+        30,
+        30
+      ]
+    ],
+    "windows": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "flank": 0,
+    "group": 8,
+    "middle": "center",
+    "branches": [
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA",
+      "AA"
+    ],
+    "overlap": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "no_lth": [
+      4,
+      7,
+      8
+    ],
+    "transient": true,
+    "partition": [
+      "col2",
+      "row2",
+      "full",
+      "col2",
+      "row2",
+      "row2",
+      "full",
+      "full"
+    ],
+    "routes": [
+      1,
+      1,
+      1,
+      1,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "n": 198873,
+  "source": "70edaa8f9476488238cafb8e82f56c7e7e51a872546605fd3ea7ef3462a6fe85",
+  "teacher_sha": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.0+cu124",
+  "train_sha": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+  "valid_sha": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+  "checkpoints": [
+    5000,
+    16000,
+    32000,
+    52000,
+    72000,
+    91000,
+    103000,
+    110000
+  ],
+  "train": "DIV2K 800 + Flickr2K unique 2591",
+  "focus_sha": "d60c9cf7da1a6a8829f9f2cf4e4d9028f018ec920003332bb1600a7ed32593e1",
+  "focus_sampler": "cc596f066704568d9c5a5826633d0914f827fbeac1a6ee0a6a91f73ed5736464",
+  "secondary_sha": "c8b66d946fa762b3b7fab9da400c44b330ac3782e830ec7ab7e8e44533f3612e",
+  "secondary_sampler": "1b8b7b121e86fcca564bcd8c223ba433314401a0e1483ff4939e91f3012accd9",
+  "extra_manifest": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+  "overlap_audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+  "sampler": "8f1cbb60680d30492de8e68c4d7117dca59c5341c36e8f95d66ce2d710f445d6",
+  "mentor_manifest": "3b07ef32625849ae3d6521c85f79cc0520fa2c640bd1c76ea017407d0785c3f7"
+}

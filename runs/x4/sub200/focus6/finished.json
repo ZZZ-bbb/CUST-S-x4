@@ -1,0 +1,18 @@
+{
+  "config": {
+    "pilot": "s2/ema_140000.pt",
+    "pilot_sha": "3cee6d3837c545c823572cce1165b4f13322f7195461e8ee3568ac192fe58bb4",
+    "mentor": "mentor",
+    "teacher": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+    "mentor_sha": "3b07ef32625849ae3d6521c85f79cc0520fa2c640bd1c76ea017407d0785c3f7",
+    "train": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "flickr": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+    "audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+    "n": 3391,
+    "cells": 8980390,
+    "step": 8,
+    "method": "Full training images only, native FP32 before consistency, full-range luma rounded to 8 bits. No validation or test inputs."
+  },
+  "sha": "b74be5d8ab9259bc1a5bd63d77a8aa3a222a1d1f2dbe58b859d71e243751fd0b",
+  "frames": "288149bebda7da1468f8e4e6f5545ee4b4dd0751375639a04061fcb143a57749"
+}

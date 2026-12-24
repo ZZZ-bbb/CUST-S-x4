@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-24T23:43:31",
+  "record": {
+    "protocol_sha": "48fad74ed3bbcdadcec55a4c2450a6e35b1495d7e276bb8035da4f5a21c8c3ed",
+    "seed": 8888,
+    "weights_sha": "47b6021f9a5e533cbfca0111c8bb04ea3b4908326dcf096de37270520d28af22",
+    "params": 198873,
+    "selected_steps": {
+      "b1": 10500,
+      "b2": 41000,
+      "rt": 20000,
+      "r2": 110000,
+      "r3": 50000,
+      "r4t": 18000
+    },
+    "config": {
+      "b1": "8ac3f41a6786f127d687db654fc94547a94aebcaef9d749b5dafb45c5595c608",
+      "b2": "9dc9c64b567c57515eaff00ff9c5f12080ee9e3ec81018a2b038d037d177ec18",
+      "hybm": "0dfbd84e2ea47026de32deb9055d018f1971d3447f5ea313bbfba91545e18725",
+      "rma5": "5dfc25784573b44f29783de4cb066a50bbed1ac9690839f05ee29ad2ebb82ecf",
+      "rt": "7ecbe2950b0055d781c9a2f778b948963bdb22b9be96164203f58241554d2e3a",
+      "r2": "14651a2713c9b8a01c39e620348276d72000389bde0002806b79bc48253867a8",
+      "c3p": "8a0f0cd7e086e96bfb4296e6b366c24cc2697db601172885474d5fecd82261eb",
+      "r3": "851c9722ae3630d067859107d0bfe69621e4a3471991418ac9f08fb2c759e3dc",
+      "r4t": "b3ac5c6b159d2bf3b6d5d0ab3c009e850455395c29240b2d0c67abe0d19f433c",
+      "ptv1357": "1c8a3659a6b54068e37c028a58f19ec8ed55aa5869cc3eccc82a4e5e3c0a725c"
+    }
+  }
+}

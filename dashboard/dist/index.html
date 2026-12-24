@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SR Lab · 超分训练监控</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="logo" href="#overview"><img src="/favicon.svg" alt="" width="33" height="33">SR Lab</a>
+  <nav aria-label="主导航">
+    <a href="#overview"><i data-i="dashboard"></i>训练总览</a>
+    <a href="#compact"><i data-i="layers"></i>轻量化</a>
+    <a href="#compare"><i data-i="bars"></i>实验对比</a>
+    <a href="#jepa"><i data-i="activity"></i>CUST 微调</a>
+    <a href="#benchmark"><i data-i="benchmark"></i>五套测试集</a>
+    <a href="#samples"><i data-i="image"></i>重建样本</a>
+    <a href="#analysis"><i data-i="research"></i>分析报告</a>
+    <a href="#logs"><i data-i="terminal"></i>运行日志</a>
+  </nav>
+  <div class="right live">
+    <button id="synctoggle" class="plain" title="自动刷新设置" aria-label="自动刷新设置" aria-expanded="false"><b class="dot"></b><span id="syncText">正在连接</span><span id="clock"></span><i data-i="down"></i></button>
+    <div class="pop" id="syncMenu" hidden><strong>刷新间隔</strong>
+      <div class="seg" id="interval"><button data-val="2">2 秒</button><button data-val="5">5 秒</button><button data-val="10">10 秒</button><button data-val="0">手动</button></div>
+      <button class="btn" id="refresh"><i data-i="refresh"></i>立即刷新</button>
+    </div>
+    <span class="divider"></span>
+    <button class="icon" id="theme" aria-label="切换亮色主题" title="切换主题"><i data-i="sun"></i></button>
+  </div>
+</div></header>
+<main class="shell">
+  <div class="headline"><div class="title"><h1 id="pageTitle">超分训练监控</h1><span class="dataset" id="pageSet">DIV2K ×4</span><span id="state"></span></div>
+    <div class="right actions">
+      <button class="btn" id="settings"><i data-i="sliders"></i>实验配置</button>
+      <a class="btn" id="benchmarkCSV" download="benchmark_per_image.csv" hidden><i data-i="download"></i>逐图 CSV</a>
+      <a class="btn primary" id="export" download="DIV2K-x4.csv" href="/api/summary.csv"><i data-i="download"></i><span id="exportLabel">导出结果</span></a>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <section id="overview" class="page">
+    <a class="panel fineLink" href="#four"><b><i data-i="activity"></i>CUST 压缩与帧率 ×4</b><span class="fourBrief">训练与五集评估</span><strong>查看实验 →</strong></a>
+    <a class="panel fineLink" href="#compact"><b><i data-i="layers"></i>30 万参数以内 · CUST ×4</b><span id="compactLink">查看压缩、训练与整图验证</span><strong class="push">查看进度 →</strong></a>
+    <a class="panel fineLink" href="#jepa">CUST 微调 · 查看四组进度</a>
+    <div id="stats">
+      <article class="panel stat"><div class="cap"><i data-i="layers"></i>原实验队列进度</div><div class="figure"><strong id="progress">—</strong><span id="stepTotal"></span></div><div class="track" role="progressbar" aria-label="原实验队列进度" aria-valuemin="0" aria-valuemax="100"><div id="progressBar"></div></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="activity"></i><span id="runlabel">当前实验</span><b id="runName"></b></div><div class="figure"><strong id="current">—</strong><span id="limit"></span></div><div class="small" id="speed"></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="timer"></i>预计剩余时间</div><div class="figure"><strong id="remaining">—</strong></div><div class="small" id="endtime"></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="chip"></i>GPU 利用率<span id="gpuName" class="push"></span></div><div class="figure"><strong id="load">—</strong><div id="spark" class="push"></div></div><div class="small" id="memory"></div></article>
+    </div>
+    <div class="views">
+      <article id="trend" class="panel chartpanel">
+        <div class="panelTop">
+          <h2>训练曲线</h2><span id="smooth" class="small">5 点滑动均值</span>
+          <div class="seg push" id="metrics"><button data-val="loss" class="on">Loss</button><button data-val="psnr">PSNR</button><button data-val="ssim">SSIM</button></div>
+          <button class="icon" data-expand="trend" aria-label="放大训练曲线" title="放大训练曲线"><i data-i="expand"></i></button>
+        </div>
+        <div class="chartTools">
+          <label class="picker"><span class="key mint"></span><select id="model" aria-label="曲线模型"><option value="auto">当前实验</option></select></label>
+          <button class="plain" id="compareBase" aria-pressed="true"><span class="key purple"></span>Baseline</button>
+          <label class="picker right"><select id="range" aria-label="步数范围"><option value="10000">最近 10k 步</option><option value="5000">最近 5k 步</option><option value="0">全部步数</option></select></label>
+        </div>
+        <div class="plot" id="trendPlot" role="img" aria-label="所选模型的训练指标曲线" tabindex="0"></div>
+        <div class="plotFoot" id="trendInfo"></div>
+      </article>
+      <article id="preview" class="panel">
+        <div class="panelTop"><h2>重建对比</h2>
+          <label class="picker push"><select id="target" aria-label="对比参考图"><option value="bicubic">Bicubic</option><option value="hr">HR 原图</option></select></label>
+          <button class="icon" data-expand="preview" aria-label="放大重建对比" title="放大重建对比"><i data-i="expand"></i></button>
+        </div>
+        <div class="viewer" id="previewImg"></div>
+        <div class="previewFoot"><div class="sampleName"></div><div class="right sampleNav"><button class="icon prev" aria-label="上一张"><i data-i="left"></i></button><span class="count"></span><button class="icon next" aria-label="下一张"><i data-i="right"></i></button></div></div>
+      </article>
+    </div>
+    <article class="panel queue">
+      <div class="panelTop"><h2>实验队列 <small id="numModels"></small></h2>
+        <div class="push small" id="queueSummary"></div>
+        <label class="picker outlined"><select aria-label="筛选状态" id="statusFilter"><option value="any">全部状态</option><option value="running">训练中</option><option value="waiting">等待中</option><option value="complete">已完成</option><option value="paused">已暂停</option></select></label>
+      </div>
+      <div class="scroll"><table id="queueTable"><thead><tr><th>实验模型</th><th>状态</th><th>训练进度</th><th>最新 Loss</th><th>验证步数</th><th>PSNR (dB)</th><th>SSIM</th><th>训练耗时</th><th aria-label="详情"></th></tr></thead><tbody></tbody></table></div>
+    </article>
+  </section>
+  <section id="compare" class="page" hidden>
+    <a class="panel fineLink" href="#jepa">CUST 微调 · 查看四组进度</a>
+    <article id="v3summary" class="panel study" hidden>
+      <h2>DINOv3 与 DINOv2 <span class="dataset">Joint-12</span></h2>
+      <p class="v3line"><strong id="v3latest">等待首次验证</strong><span id="v3progress"></span></p>
+      <p>相同的 12 个专家、363,984 个超分参数和训练采样。两版使用相同的 LR 网格与纹理，分别从训练图拟合聚类中心。正值表示 V3 领先。</p>
+      <div class="scroll"><table id="v3table"><thead><tr><th>验证步数</th><th>V2 · PSNR</th><th>V3 · PSNR</th><th>V3 − V2 (dB)</th><th>V3 − V2 (SSIM)</th><th>V3 − Dense-6 (dB)</th></tr></thead><tbody></tbody></table></div>
+      <p id="v3interval" hidden></p>
+      <p id="routeDiagnosis" hidden></p>
+      <p><button class="plain mint" data-pair="joint">查看 V2 与 V3 重建对比 <i data-i="right"></i></button></p>
+    </article>
+    <article id="custStudy" class="panel study" hidden>
+      <h2>冻结 CUST-Small 的区域校正 <span class="dataset">独立实验</span></h2>
+      <p>同一份 EMA 权重，按训练集 800 张图的 1,638,400 个位置拟合局部残差。每个像素通道的改动限制在 ±2 个灰度级。以下差值相对冻结原版。</p>
+      <div class="scroll"><table id="custTable"><thead><tr><th>校正方式</th><th>拟合系数</th><th>PSNR (dB)</th><th>SSIM</th><th>Δ PSNR (dB)</th><th>Δ SSIM</th></tr></thead><tbody></tbody></table></div>
+      <p id="custInterval"></p>
+      <p><button class="plain mint" data-pair="cust" hidden>查看 CUST 原版与 V3 校正对比 <i data-i="right"></i></button></p>
+    </article>
+    <article id="jepaStudy" class="panel study" hidden>
+      <h2>C 组早期原型 · 固定教师掩码蒸馏 <span class="dataset">单批检查 · 0 步更新</span></h2>
+      <p id="jepaProbe"></p>
+      <p>主分支使用完整低清图重建像素。辅助分支遮挡低清图的 25%，预测对应高清区域的 DINOv3 第 6 层特征。训练时需要额外计算，推理时可移除教师和预测头。</p>
+      <p>该检查只验证梯度和推理路径。<a href="#jepa">四组微调对照</a>中的 D 组采用独立的动量教师，并将 I-JEPA 式辅助目标与像素监督联合训练。</p>
+    </article>
+    <article class="panel leader">
+      <div class="panelTop"><h2>同一步数对比</h2><label class="picker outlined push"><select id="checkpoint" aria-label="验证步数"></select></label></div>
+      <div class="small" id="compareHint"></div>
+      <div class="scroll"><table id="rankTable"><thead><tr><th>实验模型</th><th>参数量</th><th>PSNR (dB)</th><th>Δ PSNR</th><th>SSIM</th><th>Δ SSIM</th><th>相对基线 · dB</th><th></th></tr></thead><tbody></tbody></table></div>
+    </article>
+    <article class="panel chartpanel">
+      <div class="panelTop"><h2>验证曲线</h2><div class="seg push" id="basis"><button data-val="delta">相对基线</button><button data-val="value">原始值</button></div><div class="seg" id="compareMetrics"><button data-val="psnr" class="on">PSNR</button><button data-val="ssim">SSIM</button></div></div>
+      <div class="chartTools" id="legend"></div><div class="plot" tabindex="0" role="img" aria-label="验证指标对比" id="comparePlot"></div>
+    </article>
+  </section>
+  <section id="four" class="page" hidden>
+    <article class="panel cpBox" id="seedStudy" hidden>
+      <div class="panelTop"><h2>CUST-S ×4 · 五个随机种子独立训练</h2><span class="small push" id="seedTime"></span><a class="small" href="/samples/sub200/seeds.json" download="CUST-S-seeds.json">下载进度与结果 JSON</a></div>
+      <p id="seedWarning" role="status" hidden></p>
+      <div class="seedLead"><strong id="seedNow"></strong><span id="seedEta"></span></div>
+      <div id="seedTrack" class="track" role="progressbar" aria-label="五次训练总步数" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+      <div class="small" id="seedProgress"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="各随机种子的训练进度和损失">
+        <table id="seedRuns"><thead><tr><th>种子</th><th>阶段</th><th>本阶段进度</th><th>训练进度</th><th>DIV2K 验证</th><th>五集等权</th><th>逐图等权</th></tr></thead><tbody id="seedRows"></tbody></table>
+      </div>
+      <div id="seedResults" hidden>
+        <p id="seedStats"></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="各测试集的损失与跨种子统计">
+          <table><thead id="seedTestHead"></thead><tbody id="seedTestRows"></tbody></table>
+        </div>
+      </div>
+      <p class="small">损失为八块版 PSNR 减去 S 版 PSNR（dB），越小越好。DIV2K 显示最近一次验证。测试时两边使用同等 CUDA 优化，分别按 5 个数据集和 328 张图等权。原 S 版的 0.04570 dB 仅作五集等权对照。</p>
+    </article>
+    <article class="panel cpBox" id="sub200" hidden>
+      <div class="panelTop"><h2>少于 20 万参数 · ×4 超分</h2><span class="small push" id="subWhen"></span></div>
+      <div id="subLiveSelect" hidden>
+        <div class="subSwitch" role="group" aria-label="切换实时进度和已完成的五集测试">
+          <button type="button" id="subActiveModel" aria-pressed="true">当前实验</button>
+          <button type="button" id="subVerifiedView" aria-pressed="false">已复核主模型</button>
+        </div>
+        <span class="small" id="subLiveCaption"></span>
+      </div>
+      <div id="subModelSelect" hidden>
+        <span class="small">部署模型</span>
+        <div class="subSwitch" role="group" aria-label="选择已验证的模型">
+          <button type="button" aria-pressed="true" id="subPrimary">主模型</button>
+          <button type="button" aria-pressed="false" id="subPortable">原生推理备选</button>
+        </div>
+      </div>
+      <p id="subTask"></p>
+      <div id="subBase" hidden>
+        <span class="small">帧率对照</span>
+        <div class="subSwitch" role="group" aria-label="选择帧率对照">
+          <button type="button" aria-pressed="true" id="subSame">两边同等 CUDA 优化</button>
+          <button type="button" aria-pressed="false" id="subTorch" hidden>两边原生 PyTorch</button>
+          <button type="button" aria-pressed="false" id="subOrig">仅压缩版用 CUDA 优化</button>
+        </div>
+      </div>
+      <div class="subGrid">
+        <div><span class="small">稠密参数</span><strong id="subN">—</strong><span class="small">目标 &lt; 200,000</span></div>
+        <div><span class="small">720p 帧率增幅</span><strong id="subSpeed1">—</strong><span class="small" id="subSpeed1Note">目标 ≥ 50%</span></div>
+        <div><span class="small">1080p 帧率增幅</span><strong id="subSpeed2">—</strong><span class="small" id="subSpeed2Note">目标 ≥ 50%</span></div>
+        <div><span class="small" id="subQualityLabel">验证损失</span><strong id="subQuality">—</strong><span class="small">目标 &lt; 0.15 dB</span></div>
+      </div>
+      <div class="track" style="margin-top:15px"><div id="subFill"></div></div>
+      <p class="small" id="subProgress"></p>
+      <div class="subVal">
+        <div id="subTrend" hidden></div>
+        <div class="scroll" id="subTrain" hidden><table><thead><tr><th>训练步数</th><th>验证图</th><th>PSNR</th><th>损失 dB</th><th>SSIM</th><th>低于 0.15 dB</th><th>难图损失 dB</th></tr></thead><tbody id="subRows"></tbody></table></div>
+      </div>
+      <div id="subSummary" hidden></div>
+      <p class="small" id="subNotes"></p>
+      <div id="subBench" class="scroll" hidden></div>
+      <p id="subInterval" class="small" hidden></p>
+      <div id="subCompare" hidden></div>
+      <div id="subSaved" hidden></div>
+      <p class="small" id="subFiles" hidden></p>
+      <div id="subActions" class="subActions" hidden>
+        <button class="btn" type="button" id="subCopy" hidden>复制本地目录</button>
+        <a class="btn" id="subZip" download>下载推理包</a>
+        <a class="btn" id="subCSV" download>CUDA 逐图结果</a>
+        <a class="btn" id="subTorchCSV" download hidden>PyTorch 逐图结果</a>
+        <a class="btn" id="subFPS" download>帧率对照</a>
+      </div>
+      <details id="subHistory" hidden>
+        <summary>训练记录 · 各阶段在 DIV2K 验证集上的最佳结果</summary>
+        <div class="scroll"><table><thead><tr><th>实验</th><th>主块</th><th>参数量</th><th>训练数据</th><th>本阶段步数</th><th>PSNR</th><th>损失 dB</th></tr></thead><tbody id="subPrior"></tbody></table></div>
+        <p class="small">训练阶段采用 PyTorch 整图验证。上方最终测试结果采用测速时的同一套权重和推理实现。</p>
+      </details>
+    </article>
+    <div id="subArchive" class="panelTop" hidden><h2>上轮实验 · 四块与不同深度对照</h2></div>
+    <div class="cpStats">
+      <article class="panel stat"><div class="cap"><i data-i="layers"></i>四主块推理参数</div><div class="figure"><strong id="fourCount">181,353</strong></div><div class="small" id="fourSaved">相比八主块减少 38.73%</div></article>
+      <article class="panel stat"><div class="cap"><i data-i="activity"></i><span id="fourPhase">同步训练</span></div><div class="figure"><strong id="fourStep">—</strong><span id="fourSteps"></span></div><div class="track"><div id="fourBar"></div></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="bars"></i>四块最佳 · 单次推理</div><div class="figure"><strong id="fourPlain">—</strong><span>dB</span></div><div class="small" id="fourPlainNote"></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="activity"></i>输出 720p</div><div class="figure"><strong id="fourJepa">—</strong><span>FPS</span></div><div class="small" id="fourJepaNote"></div></article>
+    </div>
+    <article class="panel cpBox" id="fourFinal" hidden>
+      <div class="panelTop"><h2>四主块 ×4 · 五套测试集</h2><a class="btn push" href="/samples/four/CUST-181K-x4.zip" download>下载 181K 模型与推理代码</a></div>
+      <p id="fourConclusion"></p>
+      <div class="fourButtons" role="group" aria-label="选择测试指标">
+        <button type="button" data-four-metric="psnr" aria-pressed="true">Y-PSNR</button>
+        <button type="button" data-four-metric="ssim" aria-pressed="false">Y-SSIM</button>
+        <button type="button" data-four-metric="diff" aria-pressed="false">JEPA 相对普通组</button>
+      </div>
+      <div class="scroll"><table><thead id="fourTableHead"></thead><tbody id="fourTableRows"></tbody></table></div>
+      <p id="fourTestEffect"></p>
+      <p class="small" id="fourTestProtocol"></p>
+      <details class="fourMore">
+        <summary>推理速度、显存和权重来源</summary>
+        <p id="fourOrigin"></p>
+        <div class="scroll"><table><thead><tr><th>输入高 × 宽</th><th>八块 ms</th><th>四块 ms</th><th>加速比</th><th>八块 MiB</th><th>四块 MiB</th></tr></thead><tbody id="fourTimings"></tbody></table></div>
+        <p class="small" id="fourSpeedProtocol"></p>
+      </details>
+      <div class="fourFiles"><a href="/samples/four/summary.csv" download>分组汇总 CSV</a><a href="/samples/four/per_image.csv" download>328 张逐图分数 CSV</a><a href="/samples/four_analysis.json" download>统计详情 JSON</a></div>
+    </article>
+    <article class="panel cpBox" id="fourGoal">
+      <div class="panelTop"><h2>四块模型与八块基准</h2><span class="small push" id="fourGoalWhen"></span></div>
+      <p id="fourGoalText"></p>
+      <div class="track" style="margin-top:14px"><div id="fourGoalFill"></div></div>
+      <p class="small" id="fourGoalInfo"></p>
+      <div id="speedPlotWrap" hidden>
+        <div class="fourButtons" role="group" aria-label="切换输出分辨率和评测集">
+          <button data-sr-size="fps" aria-pressed="true">720p</button>
+          <button data-sr-size="full" aria-pressed="false">1080p</button>
+          <select id="speedSource" aria-label="精度统计方式">
+            <option value="valid">DIV2K 验证</option>
+            <option value="macro" disabled>测试 · 五集等权</option>
+            <option value="pooled" disabled>测试 · 逐图等权</option>
+          </select>
+        </div>
+        <div id="speedPlot" role="img" aria-label="各模型在不同推理帧率下的 PSNR 损失，右上角速度更快、精度更高。"></div>
+        <p class="small" id="speedCaption"></p>
+      </div>
+      <div class="scroll" id="fourRoutes" hidden><table><thead><tr><th>验证方案</th><th>参数量</th><th>Y-PSNR</th><th>Δ 八块</th><th>Y-SSIM</th><th>720p FPS</th><th>1080p FPS</th><th>损失 &lt; 0.15 dB</th></tr></thead><tbody id="fourRouteData"></tbody></table></div>
+      <p id="fourQuality" class="small" hidden></p>
+      <p id="fourStorageNote" class="small" hidden></p>
+    </article>
+    <article id="fourHoldout" class="panel cpBox" hidden>
+      <div class="panelTop"><h2>五套测试集 · 压缩损失</h2><span class="small push">×4 · 同一批 328 张</span></div>
+      <p id="fourHoldoutIntro"></p>
+      <div class="scroll"><table><thead id="fourHoldoutHead"></thead><tbody id="fourHoldoutRows"></tbody></table></div>
+      <p class="small">各列为相对八块的 Y-PSNR 变化，单位 dB。绿色表示损失严格小于 0.15 dB。五集等权按数据集平均，逐图等权按 328 张平均。模型和权重在测试前锁定。<a download="x4-holdout.csv" id="fourTestDownload">下载分数表</a></p>
+    </article>
+    <div id="fourExtra" hidden></div>
+    <article class="panel cpBox" id="fourPerf" hidden>
+      <div class="panelTop"><h2>实测推理速度</h2><span class="small push">RTX 3090 · 单张 FP32 · ×4</span></div>
+      <div class="scroll"><table><thead><tr><th>输出宽 × 高</th><th>输入宽 × 高</th><th>八块 FPS</th><th>四块 FPS</th><th>四块耗时</th><th>加速比</th></tr></thead><tbody id="fourPerfData"></tbody></table></div>
+      <p id="fourPerfNote" class="small"></p>
+    </article>
+    <article class="panel cpBox" id="fourProgress">
+      <div class="panelTop"><h2>早期 8,000 步对照 · 已结束</h2><span id="fourWhen" class="small push"></span></div>
+      <p id="fourNow" aria-live="polite"></p>
+      <div class="fourButtons" role="group" aria-label="选择验证曲线">
+        <button type="button" data-four-plot="delta" aria-pressed="true">JEPA 相对普通组</button>
+        <button type="button" data-four-plot="values" aria-pressed="false">绝对 PSNR</button>
+      </div>
+      <div class="fourLegend" id="fourPlotLegend"></div>
+      <div id="fourPlot" role="img" aria-label="普通恢复、JEPA 相对八主块的整图验证曲线，详细数据见下表"></div>
+      <div class="scroll"><table><thead><tr><th>每组步数</th><th>普通 PSNR</th><th>大块 JEPA</th><th>局部 JEPA</th><th>Δ 大块</th><th>Δ 局部</th><th>普通 SSIM</th><th>大块 SSIM</th><th>局部 SSIM</th></tr></thead><tbody id="fourRows"></tbody></table></div>
+      <p class="small" id="fourPairNote"></p>
+      <p class="small" id="fourCI" hidden></p>
+    </article>
+    <article class="panel cpBox" id="fourArchive" hidden>
+      <div class="panelTop"><h2>后续实验 · 整图验证</h2><span class="small push">DIV2K · 100 张</span></div>
+      <div class="scroll"><table><thead><tr><th>实验</th><th>新增步数</th><th>PSNR</th><th>Δ 八主块</th><th>SSIM</th><th>训练起点</th></tr></thead><tbody id="fourHistory"></tbody></table></div>
+      <p class="small" id="fourHistoryNote"></p>
+      <p class="small" id="fourLongNote" hidden></p>
+      <div class="scroll" id="fourReplications" hidden><table><thead><tr><th>训练种子</th><th>普通 PSNR</th><th>大块 JEPA</th><th>Δ 大块</th><th>局部 JEPA</th><th>Δ 局部</th></tr></thead><tbody id="fourSeedRows"></tbody></table></div>
+      <p class="small" id="fourSeedNote" hidden></p>
+      <details class="fourMore" id="fourProbe" hidden>
+        <summary>位置打乱后，预测误差如何变化</summary>
+        <p id="fourProbeText"></p>
+        <div class="scroll"><table><thead><tr><th>预测方式</th><th>原位置</th><th>位置倒置</th><th>距离增加</th></tr></thead><tbody id="fourProbeTable"></tbody></table></div>
+        <p class="small" id="fourProbeNote"></p>
+      </details>
+    </article>
+    <article class="panel cpBox">
+      <div class="panelTop"><h2>从八个主块减到四个</h2><a class="btn push" href="?diagram=overview#compact">原模型结构图</a></div>
+      <div id="fourSelection" aria-label="按原顺序保留的主块"></div>
+      <p id="fourScreen"></p>
+      <div class="scroll"><table><thead><tr><th>初始化</th><th>参数量</th><th>Y-PSNR</th><th>Δ 八主块</th><th>Y-SSIM</th><th>图像数</th></tr></thead><tbody id="fourCuts"></tbody></table></div>
+      <p id="fourCalibration" hidden></p>
+      <p class="small" id="fourCost" hidden></p>
+      <details class="cpMore"><summary>四主块结构图与 JEPA 对齐方式</summary>
+        <a href="/samples/four/architecture.png" target="_blank" rel="noopener" title="在新标签页查看高清图"><img id="fourArchitecture" width="2970" height="1902" src="/samples/four/architecture.png" loading="lazy" alt="从八块降至四块，学生运行四个独立主块。教师与预测器只参与 JEPA 训练。"></a>
+        <p>普通组和 JEPA 组使用相同的裁剪起点、训练批次、增强、重建损失与学习率。每步都用完整低清图训练超分。JEPA 组额外做一次遮挡前向。</p>
+        <p>冻结的八主块模型读完整低清图，输出上采样前的 30 维特征。四主块学生在编码前遮掉四个不重叠的 16 × 16 区域。预测器仅从可见位置读取特征，依据位置预测被遮挡的 64 个目标。教师和预测器仅用于训练。</p>
+        <p class="small" id="fourProtocol"></p>
+      </details>
+    </article>
+  </section>
+  <section id="compact" class="page" hidden>
+    <a class="panel fineLink" href="#four"><b><i data-i="activity"></i>CUST 压缩与帧率 ×4</b><span class="fourBrief">训练与五集评估</span><strong>查看实验 →</strong></a>
+    <div class="cpStats">
+      <article class="panel stat"><div class="cap"><i data-i="layers"></i>推理参数</div><div class="figure"><strong id="cpN">—</strong></div><div class="small" id="cpSave">对照为 CUST-Small EMA</div></article>
+      <article class="panel stat"><div class="cap"><i data-i="activity"></i><span id="cpStage">训练进度</span></div><div class="figure"><strong id="cpStep">—</strong><span id="cpLimit"></span></div><div class="track"><div id="cpBar"></div></div></article>
+      <article class="panel stat"><div class="cap"><i data-i="bars"></i>DIV2K 验证 PSNR</div><div class="figure"><strong id="cpPSNR">—</strong><span>dB</span></div><div class="small" id="cpRef">等待验证</div></article>
+      <article class="panel stat"><div class="cap"><i data-i="benchmark"></i>五套测试集</div><div class="figure"><strong id="cpTestDelta">—</strong><span>dB</span></div><div class="small" id="cpTestDetail">固定权重后测试 328 张图</div></article>
+    </div>
+    <details class="panel cpBox" id="cpArchitecture">
+      <summary>模型结构图 <span> CUST-296K ×4 · 8 个主块 · 30 通道</span></summary>
+      <div class="panelTop">
+        <div class="seg" id="cpDiagramSwitch" role="group" aria-label="结构图视图">
+          <button type="button" data-val="overview">整网结构</button>
+          <button type="button" data-val="block">主块细节</button>
+        </div>
+        <a class="btn push" id="cpDiagramDownload" download>下载高清 PNG</a>
+      </div>
+      <a id="cpDiagramLink" target="_blank" rel="noopener" title="在新标签页查看高清原图">
+        <img id="cpDiagramImage" width="2970" height="1902" loading="lazy" alt="CUST-296K ×4 模型结构">
+      </a>
+      <p class="small" id="cpDiagramNote" aria-live="polite"></p>
+    </details>
+    <article class="panel cpBox" id="cpRepeat" hidden>
+      <div class="panelTop"><h2>固定配置复训</h2><span class="small push" id="cpRepeatStage"></span></div>
+      <div class="track" id="cpRepeatTrack"><div id="cpRepeatBar"></div></div>
+      <p id="cpRepeatText"></p>
+      <div class="scroll" id="cpRepeatTable" hidden><table><thead><tr><th>训练轮次</th><th>三阶段种子</th><th>验证 Δ dB</th><th>测试 PSNR</th><th>Δ 官方 EMA</th><th>Δ 等参数 CUST</th><th>Δ SSIM 同参数</th></tr></thead><tbody id="cpRepeatRows"></tbody></table></div>
+      <p class="small" id="cpRepeatFoot"></p>
+    </article>
+    <article class="panel cpBox" id="cpResults" hidden>
+      <div class="panelTop"><h2>正式测试 · 双三次 ×4</h2><a class="btn push" id="cpModel" download="CUST-296K-x4.zip" href="/samples/compact/CUST-296K-x4.zip" hidden>下载推理包</a><a class="btn" id="cpImagesCSV" download="compact_test.csv" hidden>逐图 CSV</a><a class="btn" id="cpExport" href="/samples/compact_results.json" download>下载结果</a></div>
+      <p id="cpResultNote"></p>
+      <div class="scroll"><table><thead><tr><th>测试集</th><th>图片数</th><th>新模型 PSNR</th><th>EMA PSNR</th><th>Δ dB</th><th>新模型 SSIM</th><th>EMA SSIM</th></tr></thead><tbody id="cpResultsBody"></tbody></table></div>
+      <p id="cpRuntime"></p>
+      <details id="cpEqual" class="cpMore" hidden>
+        <summary id="cpEqualTitle">同参数量对照</summary>
+        <p id="cpEqualNote"></p>
+        <div class="scroll"><table><thead><tr><th>测试集</th><th>新模型 PSNR</th><th>等参数 CUST</th><th>Δ dB</th><th>95% 配对区间 · dB</th><th>Δ SSIM</th><th>改善张数</th></tr></thead><tbody id="cpEqualRows"></tbody></table></div>
+        <p class="small" id="cpEqualSpeed"></p>
+      </details>
+    </article>
+    <article class="panel cpBox" id="cpEfficiency" hidden>
+      <div class="panelTop"><h2>单图推理开销</h2><span class="small push">RTX 3090 · FP32 · 批量 1</span></div>
+      <div class="scroll"><table><thead><tr><th>输入尺寸</th><th>新模型 ms</th><th>EMA ms</th><th>耗时变化</th><th>新模型 GFLOPs</th><th>EMA GFLOPs</th><th>新模型 MiB</th><th>EMA MiB</th></tr></thead><tbody id="cpSpeedRows"></tbody></table></div>
+      <p class="small" id="cpCostNote"></p>
+      <details id="cpControlled" class="cpMore" hidden>
+        <summary>原版也启用相同的窗口复用和融合注意力后，推理还会更快吗？</summary>
+        <p id="cpMatchedNote"></p>
+        <div class="scroll"><table><thead><tr><th>输入高 × 宽</th><th>原版 ms</th><th>原版优化后 ms</th><th>296K 优化前 ms</th><th>296K 优化后 ms</th><th>两者优化后耗时变化</th></tr></thead><tbody id="cpMatchedRows"></tbody></table></div>
+        <p class="small">本表独立计时。各模型的两种实现共用该模型的同一份参数，仅切换局部注意力中的重叠窗口投影复用及融合注意力。296K 仍保留自己的窗口大小和聚类分组。</p>
+      </details>
+      <details id="cpTheory" class="cpMore" hidden>
+        <summary>Pathway 薄矩阵理论与实测 · 缩窄通道能加快乘法吗？</summary>
+        <p>注意力概率矩阵 P 的形状为 N × N，值矩阵 V 为 N × d。N 为窗口像素数。<a href="https://github.com/izulin/thinmatmul" target="_blank" rel="noopener noreferrer">薄矩阵乘法预印本 ↗</a> 证明当 d 随 N 以固定小于 1/2 的幂次增长时，PV 可用 O(N²) 次域运算完成。固定 d 时普通乘法已有二次复杂度。该结论不直接改变参数量，也未给出小窗口 GPU 的延迟保证。</p>
+        <div class="scroll"><table><thead><tr><th>窗口</th><th>N</th><th>PV · 30 维 ms</th><th>PV · 24 维 ms</th><th>PV · 16 维 ms</th></tr></thead><tbody id="cpThinRows"></tbody></table></div>
+        <p class="small" id="cpGemm"></p>
+        <div id="cpPair" hidden>
+          <p><strong>双列 CUDA 原型</strong>　从 DIV2K 0801 提取真实注意力概率和值向量，每种窗口取 64 个，通道数固定为 24。比较普通批量乘法和预印本第 2 节的双列例子。</p>
+          <div class="scroll"><table><thead><tr><th>窗口像素数</th><th>理论乘积减少</th><th>计入填零后减少</th><th>普通 PV ms</th><th>双列 PV ms</th><th>耗时比</th><th>额外工作区 MiB</th></tr></thead><tbody id="cpPairRows"></tbody></table></div>
+          <p class="small" id="cpPairNote"></p>
+        </div>
+      </details>
+    </article>
+    <article class="panel cpBox" id="cpExamples" hidden>
+      <div class="panelTop"><h2>同一区域对比</h2>
+        <label class="picker push">测试集 <select id="cpChoose" aria-label="示例测试集"></select></label>
+        <label class="picker">按增益 <select id="cpExampleKind" aria-label="按整图增益选择样本"><option value="median">中位样本</option><option value="max">增益最高</option><option value="min">增益最低</option></select></label>
+        <label class="picker">差异图 <select id="cpMap" aria-label="差异图类型"><option value="gain">亮度误差变化</option><option value="difference">输出绝对差 ×16</option></select></label>
+      </div>
+      <div id="cpImages"></div>
+      <p class="small" id="cpImageNote"></p>
+    </article>
+    <div class="cpCharts">
+      <article class="panel cpBox">
+        <div class="panelTop"><h2 id="cpRun">训练损失</h2><span class="small push" id="cpWhen"></span></div>
+        <div class="plot" id="cpPlot" role="img" aria-label="每25步训练损失" tabindex="0"></div>
+        <div id="cpLast" class="small"></div>
+      </article>
+      <article class="panel cpBox">
+        <div class="panelTop"><h2>整图验证</h2><span class="small push">与 EMA 逐图配对</span></div>
+        <div class="scroll"><table><thead><tr><th id="cpCol">步骤</th><th>Y-PSNR</th><th>Δ dB</th><th>Y-SSIM</th></tr></thead><tbody id="cpTable"></tbody></table></div>
+        <p id="cpNote"></p>
+      </article>
+    </div>
+    <article class="panel cpBox" id="cpHistory" hidden>
+      <div class="panelTop"><h2>训练对照记录</h2><span class="small push">DIV2K · 100 张整图</span></div>
+      <div class="scroll"><table><thead><tr><th>实验</th><th>监督</th><th>参数</th><th>训练步数</th><th>Y-PSNR</th><th>Δ dB</th><th>Y-SSIM</th><th>胜出张数</th></tr></thead><tbody id="cpHistoryRows"></tbody></table></div>
+      <p class="small">各行与原版 CUST-Small EMA 比较。教师只参与训练，验证与测试都由学生单独推理。</p>
+    </article>
+    <article class="panel cpBox"><div class="panelTop"><h2>压缩方法及验证口径</h2></div>
+      <p id="cpMethod">合并聚类注意力的 Q 与 K 投影。前馈层利用归一化输出的零均值，减少一个输入维度。保留 8 个主块和原有重建头。</p>
+      <p id="cpData"></p>
+      <p class="small" id="cpAudit"></p>
+    </article>
+  </section>
+  <section id="jepa" class="page" hidden>
+    <a class="panel fineLink" href="#compact"><b>轻量化实验</b>查看 30 万参数以内模型与 CUST-Small EMA 的对比 →</a>
+    <div id="tStudy" hidden>
+      <article class="panel fineProgress" id="tHead">
+        <div id="weightBar" class="panelTop">
+          <h2>JEPA 特征损失权重</h2>
+          <div id="weightTabs" class="seg push" aria-label="选择实验与权重">
+            <button data-val="T" hidden>T · 0.005</button>
+            <button data-val="T2" hidden>T2 · 0.01</button>
+            <button data-val="T3" hidden>T3 · 0.02</button>
+          </div>
+        </div>
+        <div id="weightGate" hidden><strong id="gateStatus"></strong><div id="gateDetail"></div></div>
+        <div class="panelTop"><h2 id="tTitle">T · 将特征损失权重提高到 0.005</h2><strong id="tCount"></strong><span id="tTime" class="push"></span></div>
+        <div class="track" role="progressbar" aria-labelledby="tTitle" aria-valuemin="0" aria-valuemax="100"><div id="tBar"></div></div>
+        <div id="tMeta"></div><div id="tNote" role="status"></div>
+        <div class="panelTop jResult"><h2>DIV2K 验证</h2><span id="tStep" class="dataset"></span><span class="push" id="tAbsolute"></span></div>
+        <div id="tPairs"></div>
+        <div id="tBase"></div>
+        <div class="quickPairs"><button class="btn" data-pair="t2t3" hidden>T2 / T3</button><button class="btn" data-pair="tt3" hidden>T / T3</button><button class="btn" data-pair="origT3" hidden>原版 / T3</button><button class="btn" data-pair="tt2" hidden>T / T2</button><button class="btn" data-pair="st2" hidden>S / T2</button><button class="btn" data-pair="jt2" hidden>J / T2</button><button class="btn" data-pair="origT2" hidden>原版 / T2</button><button class="btn" data-pair="st" hidden>S / T</button><button class="btn" data-pair="jt" hidden>J / T</button><button class="btn" data-pair="gt" hidden>G / T</button><button class="btn" data-pair="origT" hidden>原版 / T</button></div>
+      </article>
+      <article class="panel fineProgress" id="tExtra" hidden>
+        <div class="panelTop"><h2>五套测试集 <span class="dataset">第 500 步 · 328 张</span></h2><a href="#benchmark" class="plain mint push">查看各集与论文对比 <i data-i="right"></i></a></div>
+        <div id="tDecision"></div>
+        <div class="jEvidence">
+          <div><b id="tExternalLabel">整图测试</b><div id="tExternal"></div></div>
+          <div><b>固定 MEDA 窗口 · DIV2K 验证</b><div id="tLocal"></div></div>
+        </div>
+        <details id="tMore"><summary>查看教师表现、辅助梯度与训练耗时</summary>
+          <div id="tContext"></div><div id="tGrad"></div><div id="tTiming"></div>
+          <a class="plain mint" id="tReport" href="/samples/t_analysis.json" download="T-analysis.json">下载诊断数据 <i data-i="download"></i></a>
+        </details>
+      </article>
+      <article class="panel study">
+        <h2>各步验证对照 <span class="dataset">DIV2K · ×4</span></h2>
+        <p id="weightExplain">两组都使用冻结的 SST-XL+ ×4 教师、224 维预测头和相同的 2,000 个 MEDA 窗口。推理只用 CUST-Small 学生。</p>
+        <div class="scroll"><table id="tScores"><thead></thead><tbody></tbody></table></div>
+        <p>差值均为 Y-PSNR（dB）。各组使用同一步历史分数，原版使用第 0 步 CUST-Small EMA。胜图数和 95% 配对区间分别对应各项参照。</p>
+      </article>
+      <article id="tChart" class="panel chartpanel">
+        <div class="panelTop"><h2 id="weightPlotTitle">训练诊断</h2>
+          <div class="seg push" id="tMetric"><button data-val="aux">特征损失</button><button data-val="share">选区误差占比</button><button data-val="rgb">RGB L1</button><button data-val="fft">0.05 × FFT</button></div>
+          <button class="icon" data-expand="tChart" aria-label="放大权重对照曲线" title="放大权重对照曲线"><i data-i="expand"></i></button>
+        </div>
+        <div class="chartTools" id="tLegend"></div>
+        <div class="plot" tabindex="0" id="tPlot" role="img" aria-label="T 组训练损失与选区诊断"></div>
+        <div id="tPlotNote"></div>
+        <p id="weightFormula">两组都以完整低清图生成教师特征。误差占比仅用于检查遮挡区域。</p>
+      </article>
+    </div>
+    <div id="tArchiveHeader" hidden>
+      <button class="plain" aria-expanded="true" aria-controls="sStudy" id="tToggle"><i data-i="down"></i>历史对照 · S</button>
+      <a class="plain mint" id="sDownload" href="/samples/jepa_s.json" download="CUST-S.json">下载 S <i data-i="download"></i></a>
+    </div>
+    <div id="sStudy" hidden>
+      <article class="panel fineProgress" id="sHead">
+        <div class="panelTop"><h2 id="sTitle">S · 冻结 SST-XL+ 作为目标编码器</h2><strong id="sCount"></strong><span id="sTime" class="push"></span></div>
+        <div class="track" role="progressbar" aria-labelledby="sTitle" aria-valuemin="0" aria-valuemax="100"><div id="sBar"></div></div>
+        <div id="sMeta"></div><div id="sNote" role="status"></div>
+        <div class="panelTop jResult"><h2>DIV2K 验证</h2><span id="sStep" class="dataset"></span><span class="push" id="sAbsolute"></span></div>
+        <div id="sPairs"></div>
+        <div id="sBase"></div>
+        <div class="quickPairs"><button class="btn" data-pair="js" hidden>J / S</button><button class="btn" data-pair="gs" hidden>G / S</button><button class="btn" data-pair="origS" hidden>原版 / S</button></div>
+      </article>
+      <article class="panel fineProgress" id="sExtra" hidden>
+        <div class="panelTop"><h2>五套测试集 <span class="dataset">第 500 步 · 328 张</span></h2><a href="#benchmark" class="plain mint push">查看各集与论文对比 <i data-i="right"></i></a></div>
+        <div id="sDecision"></div>
+        <div class="jEvidence">
+          <div><b>整图测试 · S − J</b><div id="sExternal"></div></div>
+          <div><b>固定 MEDA 窗口 · DIV2K 验证</b><div id="sLocal"></div></div>
+        </div>
+        <details id="sMore"><summary>查看教师表现、辅助梯度与训练耗时</summary>
+          <div id="sContext"></div><div id="sGrad"></div><div id="sTiming"></div>
+          <a class="plain mint" href="/samples/s_analysis.json" download="S-analysis.json">下载诊断数据 <i data-i="download"></i></a>
+        </details>
+      </article>
+      <article class="panel study">
+        <h2>S 与原有方案 <span class="dataset">仅验证集 · ×4</span></h2>
+        <p>冻结的 SST-XL+ ×4 读取完整 64 × 64 低清图，提取上采样前的 224 维特征，池化到 16 × 16 网格。CUST-Small 学生预测被遮挡区域的表征。相对 J，教师发生变化，训练预测头的输出也从 30 维改为 224 维。推理只用学生。</p>
+        <div class="scroll"><table id="sScores"><thead><tr><th>步数</th><th>S · PSNR</th><th>S − J</th><th>S − G</th><th>S − 原版</th><th>J · PSNR</th><th>G · PSNR</th><th>S · SSIM</th><th>J · SSIM</th><th>G · SSIM</th></tr></thead><tbody></tbody></table></div>
+        <p>PSNR 及差值单位为 dB。J 使用低清动量教师，G 仅用像素与频域损失，二者取相同步数的历史分数。原版固定为第 0 步的 CUST-Small EMA。区间和胜图数均按每一列对应的参照逐图配对计算。</p>
+      </article>
+      <article id="sChart" class="panel chartpanel">
+        <div class="panelTop"><h2>S · 训练诊断</h2>
+          <div class="seg push" id="sMetric"><button data-val="aux">特征损失</button><button data-val="share">选区误差占比</button><button data-val="rgb">RGB L1</button><button data-val="fft">0.05 × FFT</button></div>
+          <button class="icon" data-expand="sChart" aria-label="放大 S 组曲线" title="放大 S 组曲线"><i data-i="expand"></i></button>
+        </div>
+        <div class="chartTools" id="sLegend"></div>
+        <div class="plot" tabindex="0" id="sPlot" role="img" aria-label="S 组训练损失与选区诊断"></div>
+        <div id="sPlotNote"></div>
+        <p>S 和 J 均使用 RGB L1 + 0.05 × FFTLoss + 0.0005 × JEPA 特征损失。S 逐一回放 J 保存的 2,000 个 MEDA 窗口坐标，在 16 × 16 网格中遮挡相同的 8 × 8 区域。误差占比只用于事后诊断。</p>
+      </article>
+    </div>
+    <div id="sArchiveHeader" hidden>
+      <button class="plain" aria-expanded="true" aria-controls="jStudy" id="sToggle"><i data-i="down"></i>历史对照 · R / J</button>
+      <a class="plain mint" id="jDownload" href="/samples/jepa_j.json" download="CUST-RJ.json">下载 R / J <i data-i="download"></i></a>
+    </div>
+    <div id="jStudy" hidden>
+      <article class="panel fineProgress" id="jHead">
+        <div class="panelTop"><h2 id="jTitle">J · 用 MEDA 选择遮挡区域</h2><strong id="jCount"></strong><span id="jTime" class="push"></span></div>
+        <div class="track" role="progressbar" aria-labelledby="jTitle" aria-valuemin="0" aria-valuemax="100"><div id="jBar"></div></div>
+        <div id="jMeta"></div><div id="jNote" role="status"></div>
+        <div class="panelTop jResult"><h2>同一步验证</h2><span id="jStep" class="dataset"></span><span class="push" id="jAbsolute"></span></div>
+        <div id="jPairs"></div>
+        <div id="jBase"></div>
+        <a class="benchLink" href="#benchmark">查看 J、原版权重与论文模型在五套测试集上的结果 <i data-i="right"></i></a>
+        <div class="quickPairs"><button class="btn" data-pair="gj" hidden>G / J</button><button class="btn" data-pair="rj" hidden>R / J</button><button class="btn" data-pair="origJ" hidden>原版 / J</button></div>
+      </article>
+      <article id="jExtra" class="panel fineProgress" hidden>
+        <div class="panelTop"><h2>选区与重建效果</h2><a class="mint plain push" href="/samples/j_analysis.json" download="CUST-J-analysis.json">下载诊断数据 <i data-i="download"></i></a></div>
+        <div id="jDecision"></div>
+        <div class="jEvidence">
+          <div><b>误差覆盖率 · 100 张中心裁剪</b><div id="jShareBars"></div><div id="jBias"></div></div>
+          <div><b>固定困难区域 · 100 张完整图像</b><div id="jLocal"></div><div id="jContext"></div></div>
+        </div>
+        <details id="jMore"><summary>查看选区偏好、梯度与计算成本</summary><div id="jPosition"></div><div id="jGrad"></div><div id="jTiming"></div></details>
+      </article>
+      <article class="panel study">
+        <h2>J 与两组对照 <span class="dataset">DIV2K ×4 · 整图验证</span></h2>
+        <p>G 使用 RGB L1 + 0.05 × FFTLoss。R 和 J 在 G 的基础上加入权重为 0.0005 的特征预测。动量教师看完整低清图，学生只预测被遮挡的区域。R 随机选窗口，J 根据当前低清图的 MEDA 评分选窗口。</p>
+        <div class="scroll"><table id="jScores"><thead><tr><th>步数</th><th>J · PSNR</th><th>J − 原版</th><th>R − G</th><th>J − R</th><th>J − G</th><th>G · PSNR</th><th>R · PSNR</th><th>J · SSIM</th><th>R · SSIM</th><th>G · SSIM</th></tr></thead><tbody></tbody></table></div>
+        <p>PSNR 和差值单位均为 dB。原版指第 0 步的 CUST-Small EMA。区间按同一批验证图的 Y-PSNR 差值配对计算，仅反映图像抽样波动。胜图数表示左侧组优于右侧组的图像数。</p>
+      </article>
+      <article id="jChart" class="panel chartpanel">
+        <div class="panelTop"><h2>遮挡区与训练损失</h2>
+          <div class="seg push" id="jMetric"><button data-val="share">选区误差占比</button><button data-val="aux">特征损失</button><button data-val="rgb">RGB L1</button><button data-val="fft">0.05 × FFT</button></div>
+          <button class="icon" data-expand="jChart" aria-label="放大 J 组曲线" title="放大 J 组曲线"><i data-i="expand"></i></button>
+        </div>
+        <div class="chartTools" id="jLegend"></div>
+        <div class="plot" tabindex="0" id="jPlot" role="img" aria-label="选区与损失走势"></div>
+        <div id="jPlotNote"></div>
+        <p>两组都遮挡 16 × 16 网格里连续的 8 × 8 窗口，覆盖 25% 面积。J 用未遮挡的低清图计算八层 MEDA 细化幅度，逐层归一化后取均值，选择得分最高的窗口。误差占比仅用于事后检查，不参与选区或反向传播。</p>
+      </article>
+    </div>
+    <div id="jArchiveHeader" hidden>
+      <button class="plain" aria-expanded="true" aria-controls="jArchive" id="jToggle"><i data-i="down"></i>历史微调 · A–H</button>
+      <a class="plain mint" id="ghDownload" href="/samples/jepa_gh.json" download="CUST-GH.json">下载 G / H <i data-i="download"></i></a>
+    </div>
+    <div id="jArchive">
+    <article class="panel fineProgress">
+      <div class="panelTop"><h2 id="fineRun">A–D 同步进度</h2><strong id="fineCount"></strong><span id="fineTime" class="push"></span></div>
+      <div class="track" role="progressbar" aria-labelledby="fineRun" aria-valuemin="0" aria-valuemax="100"><div id="fineBar"></div></div>
+      <div id="fineMeta"></div><div id="fineNote" role="status"></div>
+      <div id="ghChanges" hidden>
+        <div class="panelTop"><h2>G / H · 频域与像素加权</h2><span id="ghChangeStep" class="dataset"></span></div>
+        <div class="changeGrid">
+          <div><b>G − A · 增加频域损失</b><div id="fineGA"></div><div class="ghCI" id="ciGA" hidden></div></div>
+          <div><b>H − G · 增加 MEDA 块加权</b><div id="fineHG"></div><div class="ghCI" id="ciHG" hidden></div></div>
+        </div>
+        <div id="ghInitial"></div>
+        <div id="ghFindings" hidden>
+          <div id="ghConclusion"></div>
+          <details id="ghDetails">
+            <summary>查看固定区域、梯度和训练耗时</summary>
+            <div id="ghFixed"></div>
+            <div id="ghProbe"></div>
+            <div id="ghCost"></div>
+            <a class="plain mint" href="/samples/gh_analysis.json" download="CUST-GH-analysis.json">下载 G / H 诊断数据 <i data-i="download"></i></a>
+          </details>
+        </div>
+        <div id="ghLoss"></div>
+      </div>
+      <div id="fineChanges" hidden>
+        <div class="panelTop"><h2 id="fineChangeTitle">同一步的变化</h2><span class="dataset" id="fineChangeStep"></span><a class="plain mint push" href="/samples/jepa.json" download="CUST-ABCD.json">下载 A–D 原始记录 <i data-i="download"></i></a><a class="plain mint" id="efDownload" hidden href="/samples/jepa_ef.json" download="CUST-EF.json">下载 E / F <i data-i="download"></i></a></div>
+        <div class="changeGrid" id="efGrid">
+          <div><b>E − D · 增加可见区监督</b><div id="fineED"></div></div>
+          <div><b>F − E · 改用高清教师输入</b><div id="fineFE"></div></div>
+        </div>
+        <div id="fineHistory"></div>
+        <div id="efConclusion" hidden></div>
+      </div>
+      <div id="fineVerdict" hidden></div>
+    </article>
+    <div id="fineCards"></div>
+    <article class="panel chartpanel" id="fineChart">
+      <div class="panelTop">
+        <h2 id="fineTitle">验证曲线</h2>
+        <div class="seg push" id="fineBasis"><button data-val="value">原始值</button><button data-val="control">相对 A</button><button data-val="initial">相对初始</button><button id="fineChain" data-val="chain" hidden>E−D / F−E</button></div>
+        <div class="seg" id="fineMetric"><button data-val="psnr">PSNR</button><button data-val="ssim">SSIM</button><button data-val="loss">RGB L1</button><button data-val="aux">特征损失</button><button id="fftMetric" data-val="fft" hidden>0.05 × FFT</button><button id="weightedMetric" data-val="weighted" hidden>H 加权 L1</button></div>
+        <button class="icon" data-expand="fineChart" aria-label="放大微调曲线" title="放大微调曲线"><i data-i="expand"></i></button>
+      </div>
+      <div class="chartTools" id="fineLegend"></div>
+      <div class="plot" id="finePlot" role="img" tabindex="0" aria-label="CUST 微调曲线"></div>
+      <p id="fineLegendNote"></p>
+    </article>
+    <article class="panel study">
+      <h2>逐步验证 <span class="dataset" id="fineLatest"></span></h2>
+      <p>第 0 步为微调前的 CUST-Small EMA。相对 A 比较同一步的纯像素对照，相对初始比较本组第 0 步。区间和胜图数均针对相对 A 的逐图 Y-PSNR 差值。</p>
+      <div class="scroll"><table id="fineTable"><thead><tr><th>步数 · 组</th><th>Y-PSNR (dB)</th><th>相对 A (dB)</th><th id="fineChangeCol" hidden>逐项变化 (dB)</th><th>相对初始 (dB)</th><th>相对 A 的 95% 区间 (dB)</th><th>胜过 A 的图数</th><th>Y-SSIM</th><th>相对 A</th><th>相对初始</th></tr></thead><tbody></tbody></table></div>
+      <p>各检查点复用同一验证集。区间反映图像抽样波动，未覆盖重复训练的差异。</p>
+      <div class="quickPairs"><button class="btn" data-pair="ag" hidden>A / G</button><button class="btn" data-pair="gh" hidden>G / H</button><button class="btn" data-pair="origH" hidden>原版 / H</button><button class="btn" data-pair="fine" hidden>A / D</button><button class="btn" data-pair="de" hidden>D / E</button><button class="btn" data-pair="ef" hidden>E / F</button></div>
+    </article>
+    <article id="efCust" class="panel study" hidden>
+      <h2>原版 CUST 如何定位难点 <span class="dataset">100 张完整验证图</span></h2>
+      <p>每张图选取得分最高的 20% 区域，统计它们占整张图有效分块亮度平方误差的比例。各方法使用相同的 4 × 4 低清网格块，先按图计算再取平均。条形越长，说明该信号越能定位当前模型容易出错的区域。</p>
+      <div class="efBars" id="custRegionBars"></div>
+      <p id="custRegionText"></p>
+      <h3>高清教师能保留多少细节差异</h3>
+      <p>用同一份 F 组动量教师分别编码真实高清图和低清图的双三次放大版本，比较两份特征在不同平均池化尺寸下保留的差异能量。取 100 张验证图的中心裁剪。</p>
+      <div class="efBars" id="custPoolBars"></div>
+      <p id="custPoolText"></p>
+      <p id="custSpeedText"></p>
+      <p>G 组检验作者使用的 L1 + 0.05 × FFT 损失，H 组进一步检验 MEDA 引导的区域加权。<a href="https://github.com/jwgdmkj/CUST/blob/main/options/train/CUST/cust_small_x4.yml" target="_blank" rel="noreferrer">训练设置 ↗</a> · <a href="https://arxiv.org/html/2607.11088v1" target="_blank" rel="noreferrer">CUST 论文 ↗</a></p>
+    </article>
+    <article id="contextPanel" class="panel study" hidden>
+      <h2>D 组学会利用上下文了吗 <span class="dataset">独立检查 · 100 张中心裁剪</span></h2>
+      <p>每张图取 64 × 64 的低清区域。学生看不到中间的 32 × 32 像素，只能根据周围内容和位置，预测教师在这个区域提取的 64 个特征向量。教师通过学生参数的滑动平均更新。</p>
+      <div id="contextViews" hidden>
+        <div id="contextControls"><label>验证图 <select id="contextImage"></select></label>
+        <div class="seg" id="contextMode"><button data-val="real">原图上下文</button><button data-val="swap">换成另一张图</button></div></div>
+        <div class="contextGrid">
+          <figure><div class="ctxThumb cover"><img id="contextLR" alt="学生看到的低清裁剪"></div><figcaption id="contextIn"></figcaption></figure>
+          <span class="contextArrow">→</span>
+          <figure><div class="ctxThumb"><img id="teacherLR" alt="动量教师输入与特征目标范围"></div><figcaption id="contextOut"></figcaption></figure>
+          <div id="contextExample"></div>
+        </div>
+      </div>
+      <div class="scroll"><table id="contextStats"><thead><tr><th>检查点</th><th>原图误差 ↓</th><th>调换后误差 ↓</th><th>调换带来的增量</th><th>原图更准</th></tr></thead><tbody></tbody></table></div>
+      <p>表中是 100 张图的平均余弦距离。调换时保持目标、位置和掩码不变，每 4 张图循环交换上下文。差值越大，说明预测更依赖匹配的上下文。超分是否获益，仍需看上方完整图像的 D 与 A 对照。</p>
+    </article>
+    <article class="panel study" id="maskAudit" hidden>
+      <h2>辅助损失覆盖了哪些位置 <span class="dataset">500 步采样回放</span></h2>
+      <p>在每个 16 × 16 网格中随机选取一个 8 × 8 方块。B、C、D 三组只在方块内计算辅助损失。B 组保留完整输入，C 和 D 组同时遮挡方块。主分支始终计算所有像素的重建误差。</p>
+      <div class="coverageGrid">
+        <div><canvas id="coverageMap" width="384" height="384" role="img" aria-label="辅助损失权重热图"></canvas>
+          <div class="weightLegend"><span>0 倍</span><i></i><span>3.2 倍</span></div></div>
+        <div class="coverageBody">
+          <div class="seg" id="coverageModes"><button data-val="0">仅遮挡区</button><button data-val="0.5">加可见区</button><button data-val="3">全图等权</button></div>
+          <div class="coverageValue"><b id="coverageRatio"></b> 中心 / 角落平均权重</div>
+          <div id="coverageText" aria-live="polite"></div>
+          <div id="coverageDetail"></div>
+        </div>
+      </div>
+      <p>颜色表示各位置相对全图平均的损失权重。中心取中间四格，角落取四个顶点。位置相对于随机裁剪块，不能推断整幅图像的边缘被忽略。参考 <a href="https://arxiv.org/html/2612.22573v2#S4.SS4" target="_blank" rel="noreferrer">360°-JEPA 式 5 ↗</a></p>
+    </article>
+    <article class="panel study">
+      <h2>各组分别检验什么</h2>
+      <p>各组从同一份 CUST-Small EMA 权重出发，主分支均使用完整低清输入，以高清 RGB 像素的 L1 误差监督重建。A 组只做这一步。</p>
+      <p>B 组增加冻结 DINOv3 的高清特征蒸馏。C 组基于 B，只在辅助分支遮挡 25% 低清输入。比较 C 与 B 可检查遮挡带来的变化。</p>
+      <p>D 组联合训练 <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf" target="_blank" rel="noreferrer">I-JEPA 式辅助目标 ↗</a>。独立的 EMA 动量教师读取完整低清图，学生预测低清图被遮挡区域的局部表征。D 组不使用 DINOv3，仍保留像素监督。与 C 比较时，教师与预测目标都发生了变化。</p>
+      <div id="fineDesign" hidden>
+        <p>E 组沿用 D 组的低清遮挡输入与完整低清动量教师，同时监督可见区域。辅助损失为（遮挡区平均误差 + 0.5 × 可见区平均误差）÷ 1.5。E − D 衡量增加可见区监督的变化。</p>
+        <p>F 组仅将 E 组的教师输入换成配对的 256 × 256 真实高清裁剪。每 16 × 16 区域池化为一个目标，得到与学生对齐的 16 × 16 网格。F − E 衡量高清教师输入的影响。</p>
+      </div>
+      <div id="ghDesign" hidden>
+        <p>G 组从原版 EMA 权重开始，使用 RGB L1 + 0.05 × FFTLoss。与相同步数的 A 组比较，检验加入频域损失的影响。</p>
+        <p>H 组保留 G 的频域项。把低清输入划分为 4 × 4 像素块，按各层 MEDA 细化幅度的平均值排序。前 20% 块的像素 L1 权重是其余块的两倍，每张图内归一到平均权重 1。权重不参与反向传播。H − G 反映块加权带来的变化。</p>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="benchmark" class="page" hidden>
+    <a class="panel fineLink" href="#four"><b>CUST 压缩与帧率 ×4</b><span class="fourBrief">训练与五集评估</span><strong>查看实验 →</strong></a>
+    <a class="panel fineLink" href="#compact"><b>CUST-296K ×4</b> 查看轻量化模型的验证过程、推理延迟与重建样本 →</a>
+    <article class="panel" id="benchOverview">
+      <div class="panelTop">
+        <h2>本机实测与论文报告 <span class="dataset">328 张测试图</span></h2>
+        <span class="push small" id="benchUpdated"></span>
+        <div class="seg" id="benchMetric"><button data-val="psnr">PSNR</button><button data-val="ssim">SSIM</button></div>
+      </div>
+      <div id="benchPairedWeight" hidden></div>
+      <div id="benchPairedT" hidden></div>
+      <details id="benchMore" open hidden>
+        <summary>更多逐图配对结果</summary>
+        <div id="benchWeightHistory"></div>
+        <div id="benchPairedTJ" hidden></div>
+        <div id="benchPairedTE" hidden></div>
+        <div id="benchPairedS" hidden></div>
+        <div id="benchPaired" hidden></div>
+      </details>
+      <div id="benchStatus" role="status"></div>
+      <div id="benchCards" aria-label="选择测试集以筛选下表"></div>
+      <p class="small" id="benchScope"></p>
+    </article>
+    <article class="panel" id="benchBoard">
+      <div class="panelTop">
+        <h2 id="benchTitle">各模型得分</h2>
+        <button class="plain mint" id="benchAll" hidden>显示全部五套</button>
+        <div class="seg push" id="benchBasis" aria-label="分数参照"><button data-val="value">原始值</button><button data-val="C296" id="benchC296" hidden>相对 296K</button><button data-val="T3" id="benchT3" hidden>相对 T3</button><button data-val="T2" id="benchT2" hidden>相对 T2</button><button data-val="T" id="benchT" hidden>相对 T</button><button data-val="S" id="benchS" hidden>相对 S</button><button data-val="J">相对 J</button><button data-val="EMA">相对 EMA</button></div>
+      </div>
+      <p class="small" id="benchHint"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="本机与论文模型分数，窄屏可左右滚动">
+        <table id="benchScores"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="small">本机得分按未舍入值比较。论文分数沿用原文精度，训练数据、权重选择和自集成方式可能不同。缺少分数或参照值时显示“—”。</p>
+    </article>
+    <article class="panel study" id="benchProtocol">
+      <h2>测试口径与模型来源</h2>
+      <p>五套测试集用于评估已固定的模型。DIV2K 的 800 张训练图和 100 张验证图单独统计。这里按每套测试集逐图取平均，表中 PSNR 单位为 dB。</p>
+      <p>本机采用双三次 ×4 输入、整图单次推理。输出转换为 8 位 RGB，四边各裁去 4 个像素，在亮度通道计算 PSNR 和 SSIM。SSIM 使用 11 × 11 高斯窗口，标准差为 1.5。</p>
+      <p>S 和 J 从公开 CUST-Small 的 EMA 权重出发，各微调 500 步。S 使用冻结的 SST-XL+ 教师，J 使用动量教师。EMA 使用未微调的滑动平均权重，CUST 使用同一文件中的普通权重。这四项的推理参数量均为 309,213。下方 SST-XL+ 论文行展示完整大模型的报告值。</p>
+      <div id="benchSources"></div>
+      <p id="benchCSVInfo"></p>
+    </article>
+  </section>
+  <section id="samples" class="page" hidden>
+    <article class="panel gallery">
+      <div class="panelTop"><h2>验证集局部重建</h2><label class="picker outlined push"><select id="galleryRef" aria-label="左侧参考图"></select></label><span class="small">对比</span><label class="picker outlined"><select id="galleryModel" aria-label="右侧模型"></select></label></div>
+      <div class="quickPairs"><button class="btn" data-pair="t2t3" hidden>T2 / T3</button><button class="btn" data-pair="tt3" hidden>T / T3</button><button class="btn" data-pair="origT3" hidden>原版 / T3</button><button class="btn" data-pair="tt2" hidden>T / T2</button><button class="btn" data-pair="st2" hidden>S / T2</button><button class="btn" data-pair="jt2" hidden>J / T2</button><button class="btn" data-pair="origT2" hidden>原版 / T2</button><button class="btn" data-pair="st" hidden>CUST 微调　S / T</button><button class="btn" data-pair="jt" hidden>CUST 微调　J / T</button><button class="btn" data-pair="gt" hidden>CUST 微调　G / T</button><button class="btn" data-pair="origT" hidden>CUST 原版 / T</button><button class="btn" data-pair="js" hidden>CUST 微调　J / S</button><button class="btn" data-pair="gs" hidden>CUST 微调　G / S</button><button class="btn" data-pair="origS" hidden>CUST 原版 / S</button><button class="btn" data-pair="gj" hidden>CUST 微调　G / J</button><button class="btn" data-pair="rj" hidden>CUST 微调　R / J</button><button class="btn" data-pair="origJ" hidden>CUST 原版 / J</button><button class="btn" data-pair="ag" hidden>CUST 微调　A / G</button><button class="btn" data-pair="gh" hidden>CUST 微调　G / H</button><button class="btn" data-pair="origH" hidden>CUST 原版 / H</button><button class="btn" data-pair="fine" hidden>CUST 微调　A / D</button><button class="btn" data-pair="de" hidden>CUST 微调　D / E</button><button class="btn" data-pair="ef" hidden>CUST 微调　E / F</button><button class="btn" data-pair="joint">Joint-12　V2 / V3</button><button class="btn" data-pair="cust" hidden>CUST　原版 / V3</button><button class="btn" data-pair="cust-v2" hidden>CUST　V2 / V3</button></div>
+      <div class="galleryBody"><div class="viewer" id="galleryImg"></div><div class="choices" id="sampleChoices"></div></div>
+      <div class="previewFoot"><div class="sampleName"></div><div class="right sampleNav"><button class="icon prev" aria-label="上一张"><i data-i="left"></i></button><span class="count"></span><button class="icon next" aria-label="下一张"><i data-i="right"></i></button></div></div>
+      <div id="galleryInfo"></div>
+    </article>
+  </section>
+  <section id="analysis" class="page" hidden>
+    <div class="reviewNav"><div id="study" class="seg"><button data-val="sota">SOTA 对标</button><button data-val="evidence">区域归因</button><button data-val="experiment">数据实验</button></div><span class="small right">2026-12-21　·　首轮 8 组分析快照</span></div>
+    <div data-study="sota" class="page">
+      <a class="panel benchLink" href="#benchmark">五套测试集 · 328 张图上的本机实测与论文对比 <i data-i="right"></i></a>
+      <article class="panel study">
+        <h2>同一验证集上的差距 <span class="dataset">本机复测</span></h2>
+        <p>DIV2K 0801–0900 共 100 张，官方双三次 ×4 输入。整图推理，RGB 取整后各边裁 4 像素，逐图计算 Y-PSNR 和 Y-SSIM 再平均。差值相对 Dense-6。</p>
+        <div class="scroll"><table id="benchLocal"><thead><tr><th>模型</th><th>参数量</th><th>PSNR (dB)</th><th>SSIM</th><th>Δ PSNR (dB)</th><th>权重来源</th></tr></thead><tbody>
+        <tr class="active"><td>Dense-6</td><td>359,328</td><td>30.0306</td><td>0.827960</td><td>—</td><td>本轮训练</td></tr>
+        <tr><td>RLFN</td><td>317,218</td><td>30.4562</td><td>0.837836</td><td>+0.4256</td><td><a href="https://github.com/ofsoundof/NTIRE2022_ESR" target="_blank" rel="noreferrer">NTIRE 2022 ↗</a></td></tr>
+        <tr><td>CUST-Small · 默认</td><td>309,213</td><td class="mint">30.7025</td><td>0.843015</td><td class="mint">+0.6718</td><td><a href="https://github.com/jwgdmkj/CUST" target="_blank" rel="noreferrer">作者仓库 ↗</a></td></tr>
+        <tr><td>CUST-Small · EMA</td><td>309,213</td><td>30.7056</td><td>0.843038</td><td>+0.6750</td><td><a href="https://github.com/jwgdmkj/CUST" target="_blank" rel="noreferrer">作者仓库 ↗</a></td></tr>
+        <tr><td>IMDN</td><td>715,176</td><td>30.4022</td><td>0.836678</td><td>+0.3716</td><td><a href="https://github.com/Zheng222/IMDN" target="_blank" rel="noreferrer">作者仓库 ↗</a></td></tr>
+        <tr><td>PLKSR-tiny</td><td>2,370,544</td><td>30.5281</td><td>0.840431</td><td>+0.4975</td><td><a href="https://github.com/dslisleedh/PLKSR" target="_blank" rel="noreferrer">作者仓库 ↗</a></td></tr>
+        </tbody></table></div>
+        <p><strong>同量级参照为 CUST-Small。</strong> 约 31 万参数，默认权重比 Dense-6 高 0.6718 dB。训练预算有差异，不能把全部差距归于架构。建议先追到 30.46 dB，再冲击 30.71 dB。以下三档衡量同数据、同步数与相近推理成本下的改进，建议用至少 3 个独立训练种子复核。</p>
+        <div class="milestones">
+          <div><span>值得继续</span><strong>30.081 <small>dB</small></strong><span>比 Dense-6 高 0.05 dB</span></div>
+          <div><span>同预算下优秀</span><strong>30.131 <small>dB</small></strong><span>比 Dense-6 高 0.10 dB</span></div>
+          <div><span>明显提升</span><strong>30.231 <small>dB</small></strong><span>比 Dense-6 高 0.20 dB</span></div>
+        </div>
+      </article>
+      <article class="panel study">
+        <h2>公开前沿方法 <span class="dataset">论文报告值</span></h2>
+        <p>这是首轮分析整理的双三次 ×4 论文 Y-PSNR，单位 dB。最新结果见<a href="#benchmark">五套测试集对比</a>。上方 DIV2K 分数来自另一组图像，应在同一测试集内计算差值。</p>
+        <div class="scroll"><table id="benchPapers"><thead><tr><th>模型</th><th>参数量</th><th>训练集</th><th>Set5</th><th>Set14</th><th>BSD100</th><th>Urban100</th><th>Manga109</th></tr></thead><tbody>
+        <tr class="active"><td><a href="https://arxiv.org/html/2607.11088v1" target="_blank" rel="noreferrer">CUST-Small ↗</a></td><td>309K</td><td>DIV2K</td><td>32.46</td><td>28.85</td><td>27.73</td><td>26.60</td><td>31.14</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2503.06896v1" target="_blank" rel="noreferrer">CATANet ↗</a></td><td>535K</td><td>DIV2K</td><td>32.58</td><td>28.90</td><td>27.75</td><td>26.87</td><td>31.31</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2601.08341v2" target="_blank" rel="noreferrer">IET-light ↗</a></td><td>801K</td><td>DIV2K · ×2 预训练</td><td>32.70</td><td>29.00</td><td>27.85</td><td>27.41</td><td>31.73</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2611.11139v2" target="_blank" rel="noreferrer">Graphene-light ↗</a></td><td>691.6K</td><td>DF2K</td><td>32.80</td><td>29.19</td><td>27.94</td><td>27.79</td><td>31.93</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2603.06738v2" target="_blank" rel="noreferrer">SST-lt+ ↗</a></td><td>908K</td><td>DFLIP</td><td>32.71</td><td>29.04</td><td>27.86</td><td>27.58</td><td>31.92</td></tr>
+        <tr><td><a href="https://arxiv.org/pdf/2603.06738v2#page=18" target="_blank" rel="noreferrer">SST-XL+ ↗</a></td><td>34.9M</td><td>DFLIP</td><td>33.24</td><td>29.66</td><td>28.12</td><td>29.38</td><td>33.40</td></tr>
+        </tbody></table></div>
+        <p>CUST-Small 论文报告训练 500,000 步，每批 32 块，采样量为本轮的 20 倍，公开权重的确切训练步数未核实。IET-light 按<a href="https://github.com/CVL-UESTC/IET/blob/main/options/train/103_IET_light_SRx4_finetune.yml" target="_blank" rel="noreferrer">官方训练配置</a>标注。DF2K 加入 Flickr2K，DFLIP 再引入 LSDIR 和 DiverSeg-IP。Graphene、SST 数据来自预印本。此表列出已核验的代表结果，未穷尽所有方法。</p>
+      </article>
+    </div>
+    <div data-study="evidence" class="page" hidden>
+      <article class="panel study">
+        <h2>模型会用区域标签，但尚未超过同参数对照</h2>
+        <p>在冻结的 50,000 步权重上关闭专家，或把标签图旋转 180° 保持各类面积不变。前两列差值越大，代表该模型对这项干预越敏感。最后一列与单独训练的 Dense-6 对比。</p>
+        <div class="scroll"><table><thead><tr><th>模型</th><th>正常 − 关闭 (dB)</th><th>正常 − 旋转 (dB)</th><th>正常 − Dense-6 (dB)</th></tr></thead><tbody>
+        <tr><td>Joint-6</td><td>+0.04089</td><td>+0.02355</td><td>−0.01332</td></tr>
+        <tr><td>Texture-6</td><td>+0.04417</td><td>+0.02305</td><td>−0.01129</td></tr>
+        <tr><td>DINO-6</td><td>+0.05688</td><td>+0.00123</td><td>−0.01796</td></tr>
+        <tr><td>Joint-12</td><td>+0.04131</td><td>+0.02616</td><td>−0.00670</td></tr>
+        </tbody></table></div>
+        <p>Joint-6 在 11 个验证点均落后于 Dense-6。50k 时仅 27/100 张图胜出，逐图配对 95% 区间为 [−0.01978, −0.00745] dB。各组仅一个初始训练种子，区间只反映图像抽样波动。</p>
+      </article>
+      <article class="panel study">
+        <h2>重建误差集中在哪里</h2>
+        <p>按训练集拟合的纹理中心，将全部模型的结果统一划分。图中为所有验证像素合计，亮色为梯度最高两簇，中间为中等纹理，末端为低梯度区域。</p>
+        <div class="stackRow"><span>像素占比</span><div><b style="width:48.80%">48.8%</b><i style="width:34.30%">34.3%</i><em style="width:16.90%">16.9%</em></div></div>
+        <div class="stackRow"><span>平方误差占比</span><div><b style="width:76.95%">76.95%</b><i style="width:22.66%">22.66%</i><em style="width:.39%"></em></div></div>
+        <p>最稀少的近乎平坦簇只贡献 Dense-6 约 0.00024% 的平方误差。即使提前知道真值，逐个 56 × 56 输出块从 Joint-6 与 Dense-6 中选择更准的结果，平均只比 Dense-6 高 0.0553 dB。这个上限仅适用于这两组固定输出和该分块方式。</p>
+      </article>
+    </div>
+    <div data-study="experiment" class="page" hidden>
+      <article class="panel study">
+        <h2>先扩真实数据，再决定是否定向生图</h2>
+        <p>从 Dense-6 同一检查点及优化器状态出发，每组续训 1,500 步，换两个采样种子。每批固定 12 个普通 DIV2K 图块，余下 4 个按下表采样。Flickr2K 从去重池随机取 384 张。难例指 16 个候选中双线性插值 RGB 绝对误差最大的 4 个。</p>
+        <div class="scroll"><table><thead><tr><th>额外 25% 图块</th><th>平均 PSNR</th><th>平均 SSIM</th><th>Δ PSNR (dB)</th><th>配对 95% 区间</th></tr></thead><tbody>
+        <tr><td>DIV2K 随机</td><td>30.03003</td><td>0.828371</td><td>—</td><td>—</td></tr>
+        <tr><td>DIV2K 难例</td><td>30.02269</td><td>0.828404</td><td>−0.00735</td><td>[−0.00924, −0.00547]</td></tr>
+        <tr class="active"><td>Flickr2K 随机</td><td>30.03590</td><td>0.828343</td><td>+0.00587</td><td>[+0.00321, +0.00885]</td></tr>
+        <tr><td>Flickr2K 难例</td><td>30.03215</td><td>0.828344</td><td>+0.00211</td><td>[−0.00047, +0.00467]</td></tr>
+        </tbody></table></div>
+        <p>两次采样共用原始训练权重。对每张图先平均两次差值，再重采样 100 张原图。所有组都只用真实配对，结果只能说明短期的真实数据增益。Flickr2K 随机组的 PSNR 略升，SSIM 略降。</p>
+        <h3>什么时候值得试生成图</h3>
+        <p>在真实训练样本仍缺少特定细纹理时，尝试生成少量独立 HR，再用同一个抗混叠双三次算法构造 LR。先试 10% 替换率，控制总步数和真实训练数据来源。用等比例的新真实图与随机合成图作对照，只在真实验证图上决定是否扩大。</p>
+        <p><a href="https://openreview.net/pdf/620ed15af9ef56ce7e5eb21b9885092a0a55dced.pdf#page=4" target="_blank" rel="noreferrer">GASR 工作坊论文表 2–3 ↗</a> 报告混入生成插画后，MambaIR-light 在 Manga109 上提高 0.27 dB，在 Urban100 上提高 0.06 dB。训练数据量也增加了，效果不能直接套用到本模型。</p>
+      </article>
+    </div>
+  </section>
+  <section id="logs" class="page" hidden>
+    <article class="panel logs">
+      <div class="panelTop"><h2>训练输出</h2><label class="picker outlined push"><select id="logmodel" aria-label="按实验过滤"><option value="">所有实验</option></select></label><button class="btn" id="copyLog"><i data-i="copy"></i>复制日志</button></div>
+      <div class="logtools"><label><input id="follow" type="checkbox" checked> 跟随最新</label><span class="small" id="logCount"></span></div>
+      <pre id="output" tabindex="0"></pre>
+    </article>
+  </section>
+  <footer><span>SR Lab <b>/</b> DIV2K ×4</span><span id="footnote">本机训练数据</span></footer>
+</main>
+<dialog id="modal"><div id="modalHead"><h2></h2><button class="icon" id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="modalContent"></div></dialog>
+<div id="icons" hidden></div>
+</body></html>
