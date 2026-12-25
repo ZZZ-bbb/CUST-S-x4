@@ -33,4 +33,14 @@ python runs/x4/sub200/release/srelease/CUST-Sub200-x4/inference.py input.png out
 - [CUST-296K 八块对照](runs/x4/compact/compact_x4.pt) 包含 296,013 个参数，使用 [load_deploy](tools/x4_compact_fast.py) 加载。
 - [cal8c 校准权重](runs/x4/sub200/cal8c/initial.pt) 包含 199,407 个参数，是五次训练的共同起点。训练依赖详见[协议](runs/x4/sub200/seeds/README.md)。
 
+## 历史部署版本
+
+以下文件用于重放早期对照实验，请配合各自目录中的 inference.py 使用。上方的五次训练统计仅涵盖 CUST-S。
+
+- [N 版](runs/x4/sub200/release/nrelease/CUST-Sub200-x4/model.pt) 有 199,485 个参数。
+- [Q 版](runs/x4/sub200/release/qrelease/CUST-Sub200-x4/model.pt) 有 199,407 个参数。[qjoint](runs/x4/sub200/release/qjoint/CUST-Sub200-x4/model.pt) 和 [qff](runs/x4/sub200/release/qff/CUST-Sub200-x4/model.pt) 使用这份权重的相同副本。
+- [打包测试版](runs/x4/sub200/release/packageTrial/CUST-Sub200-x4/model.pt) 保留早期打包测试的独立权重。
+
+## 核验下载
+
 在带有 GNU coreutils 的环境中，从仓库根目录执行 `sha256sum -c WEIGHTS.sha256` 即可核对全部文件。Windows PowerShell 可用 `Get-FileHash -Algorithm SHA256` 核对单个文件。
