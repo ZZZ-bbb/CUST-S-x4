@@ -69,3 +69,26 @@ runs/**/worker.json
 runs/**/resume.json
 runs/**/public.json
 **/.DS_Store
+
+# Selected stage inputs and outputs for the fixed CUST-S recipe
+!/runs/x4/sub200/b1/ema_010500.pt
+!/runs/x4/sub200/b2/ema_041000.pt
+!/runs/x4/sub200/c3p/initial.pt
+!/runs/x4/sub200/head8a/decoder.pt
+!/runs/x4/sub200/hybm/initial.pt
+!/runs/x4/sub200/r2/ema_110000.pt
+!/runs/x4/sub200/r3/ema_050000.pt
+!/runs/x4/sub200/r4t/ema_018000.pt
+!/runs/x4/sub200/rma5/initial.pt
+!/runs/x4/sub200/rt/ema_020000.pt
+!/runs/x4/sub200/s2/ema_140000.pt
+!/runs/x4/sub200/seeds/s*/b1/ema_010500.pt
+!/runs/x4/sub200/seeds/s*/b2/ema_041000.pt
+!/runs/x4/sub200/seeds/s*/c3p/initial.pt
+!/runs/x4/sub200/seeds/s*/hybm/initial.pt
+!/runs/x4/sub200/seeds/s*/r2/ema_110000.pt
+!/runs/x4/sub200/seeds/s*/r3/ema_050000.pt
+!/runs/x4/sub200/seeds/s*/r4t/ema_018000.pt
+!/runs/x4/sub200/seeds/s*/rma5/initial.pt
+!/runs/x4/sub200/seeds/s*/rt/ema_020000.pt
+!/training/CUST-S-x4-training.zip

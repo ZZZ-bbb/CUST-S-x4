@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "patch": 64,
+      "triples": 10,
+      "resume": 2,
+      "random": 0.07748211881354337,
+      "focused": 0.30354670939234746,
+      "images": 3391
+    },
+    {
+      "patch": 128,
+      "triples": 10,
+      "resume": 2,
+      "random": 0.08920988359757547,
+      "focused": 0.19038956716100566,
+      "images": 3391
+    }
+  ],
+  "sha": "d60c9cf7da1a6a8829f9f2cf4e4d9028f018ec920003332bb1600a7ed32593e1"
+}

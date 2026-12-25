@@ -1,0 +1,10 @@
+{
+  "delta": -0.25550517439842224,
+  "base": 32.80332565307617,
+  "score": 32.54781723022461,
+  "n": 48,
+  "params": 199407,
+  "sha": "669b725ee63d7e9e9e94447d679fd177935fc7c0af54c34b1ab835e84609ea33",
+  "source": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "dataset": "DIV2K training, disjoint held-out tiles"
+}

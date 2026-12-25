@@ -1,0 +1,20 @@
+{
+  "config": {
+    "seed": 25508,
+    "source": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+    "audit": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+    "div": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+    "n": 3391,
+    "side": 96,
+    "windows": 4,
+    "fit": "DF2K training only, two uniform quadrants and two detailed quadrants per image"
+  },
+  "sha": "f97aba6ec642623157586d35169cd953700e9ee77557767db4933457ba0f8fa0",
+  "locations": "9afa4000dc2c081d0178e3b742923aa51182a73ef83727822675f91262e5cc8a",
+  "mean_detail": [
+    14.484430168092006,
+    19.750415047183722
+  ],
+  "paired_checks": 20,
+  "seconds": 102.07799999997951
+}

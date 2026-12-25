@@ -1,0 +1,117 @@
+{
+  "results": [
+    {
+      "dataset": "DIV2K",
+      "n": 100,
+      "psnr": 30.722711549521346,
+      "ssim": 0.8436004030916778,
+      "reference": 30.705631945437467,
+      "ssim_reference": 0.8430376316360433,
+      "delta": 0.017079604083878763,
+      "ds": 0.0005627714556345476,
+      "lo": 0.011812052647037191,
+      "hi": 0.023576354434675904,
+      "ssim_lo": 0.00044401177603032996,
+      "ssim_hi": 0.0006959046050613926,
+      "wins": 88,
+      "ties": 0,
+      "losses": 12,
+      "median": 0.010870922634795832,
+      "min": -0.03377617266084698,
+      "max": 0.20963406328588263
+    }
+  ],
+  "config": {
+    "checkpoint": "compact_x4.pt",
+    "model_sha": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+    "parameters": 296013,
+    "stored_scalars": 296013,
+    "state_buffers": 0,
+    "reference_sha": "0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29",
+    "reference_parameters": 309213,
+    "ref_key": "params_ema",
+    "vote": "none",
+    "dtype": "fp32",
+    "tf32": false,
+    "device": "NVIDIA GeForce RTX 3090",
+    "torch": "2.5.0+cu124",
+    "split": "valid",
+    "sets": {
+      "DIV2K": 100
+    },
+    "manifest": "582b3e2b1f70f573ffcc8afd8071ab89325621c508672ec4df685365133f6113",
+    "metric": "full image, RGB uint8, 4px crop, BT.601 Y, float64 PSNR/SSIM, 11x11 Gaussian sigma=1.5",
+    "group": 8,
+    "flank": 16,
+    "offset": 8,
+    "backend": "packed",
+    "info": {
+      "source_sha256": "adf7cd3918e9ce8faa8be44d1f72f37ad69078dbabfaba55ec04f3952d8bca69",
+      "source": "refit24/refit.pt",
+      "meda": 1.0,
+      "cluster": 1.0,
+      "match_temperature": false,
+      "relative_temp": 1.0
+    },
+    "sizes": [
+      20,
+      22,
+      24,
+      26,
+      20,
+      22,
+      24,
+      26
+    ],
+    "ranks": [
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        24,
+        24
+      ]
+    ],
+    "reuse": "stream",
+    "format": "cust-bilinear-x4-v4",
+    "reduction": "all",
+    "half_code_correction": true,
+    "selection_sha": "37d76ae69314f7db53f71be2901990e24be7837e01888f7081220a0e7f4ff78b"
+  },
+  "audit": {
+    "rows": 100,
+    "score_file_sha": "520ae8c6a27bc2815ce7ce156eafb08aafb6a0a5a18e8e9d2f935db0ac2d3dc8",
+    "metric_checks": 4,
+    "max_psnr_error": 2.253181591527209e-06,
+    "max_ssim_error": 1.2412818845009e-06,
+    "reference_replay_psnr": null,
+    "reference_replay_ssim": null,
+    "peak_bytes": 1446336000,
+    "elapsed": 55.093000000109896
+  }
+}

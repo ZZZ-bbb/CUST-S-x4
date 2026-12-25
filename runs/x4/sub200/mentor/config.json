@@ -1,0 +1,9 @@
+{
+  "train": "077dc78e9808b4dd8015b46714daa5a5742e7839c46c5061de61e05f508bf14f",
+  "flickr": "457a7f401edcc0d923cc6aafa796b9f1f125fc69e5784ae77965aaa731cd959a",
+  "overlap": "db526ac95538c2eb26a744675094d95e64c4ed32a51d189e17a419fd00fa954b",
+  "source": "eee134f4933d7625ee57d243ca4234010fdff429d16e2c3444c924d14314452d",
+  "n": 3391,
+  "y_size": 9393477984,
+  "protocol": "Full training images, original FP32 eight-block core, before final correction. Clamp RGB to [0,1], multiply by [.299,.587,.114], round full-range Y to uint8."
+}

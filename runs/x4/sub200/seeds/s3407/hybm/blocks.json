@@ -1,0 +1,66 @@
+[
+  {
+    "layer": 1,
+    "mode": "AA",
+    "params": 22254,
+    "direct": 0.09031587839126587,
+    "combined": 0.09031587839126587,
+    "seconds": 6.8
+  },
+  {
+    "layer": 2,
+    "mode": "AA",
+    "params": 22254,
+    "direct": 0.09158971905708313,
+    "combined": 0.12694348394870758,
+    "seconds": 9.3
+  },
+  {
+    "layer": 3,
+    "mode": "AA",
+    "params": 22254,
+    "direct": 0.08916588872671127,
+    "combined": 0.14790061116218567,
+    "seconds": 12.0
+  },
+  {
+    "layer": 4,
+    "mode": "AA",
+    "params": 20619,
+    "direct": 0.1468653529882431,
+    "combined": 0.20057159662246704,
+    "seconds": 14.4
+  },
+  {
+    "layer": 5,
+    "mode": "AA",
+    "params": 22254,
+    "direct": 0.06384266167879105,
+    "combined": 0.19602030515670776,
+    "seconds": 17.0
+  },
+  {
+    "layer": 6,
+    "mode": "AA",
+    "params": 22254,
+    "direct": 0.08302959054708481,
+    "combined": 0.19450576603412628,
+    "seconds": 19.5
+  },
+  {
+    "layer": 7,
+    "mode": "AA",
+    "params": 20619,
+    "direct": 0.1601167768239975,
+    "combined": 0.24752913415431976,
+    "seconds": 22.0
+  },
+  {
+    "layer": 8,
+    "mode": "AA",
+    "params": 24990,
+    "direct": 0.11329252272844315,
+    "combined": 0.28685393929481506,
+    "seconds": 28.2
+  }
+]

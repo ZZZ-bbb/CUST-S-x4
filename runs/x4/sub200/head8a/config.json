@@ -1,0 +1,15 @@
+{
+  "name": "head8a",
+  "depth": 8,
+  "steps": 32000,
+  "lr": 0.002,
+  "batch": 12,
+  "patch": 20,
+  "patches": 1600,
+  "seed": 36878,
+  "head": [
+    36,
+    18,
+    12
+  ]
+}

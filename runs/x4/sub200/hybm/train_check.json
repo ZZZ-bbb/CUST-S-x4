@@ -1,0 +1,12 @@
+{
+  "loss": 0.1520891636610031,
+  "change": 0.09871157258749008,
+  "reference": 30.37273406982422,
+  "before": 30.319353103637695,
+  "after": 30.22064208984375,
+  "n": 48,
+  "params": 198873,
+  "sha": "aac57cf951dc33b4181f1a78ef134d80e8d0304af1e243205050a37e102f3a70",
+  "source": "52cff832d565b6ceb10311d2d0b37fb276a6cd2e88a041ce9dec91618bac2edf",
+  "dataset": "DIV2K training patches only, diagnostics disjoint from calibration"
+}
