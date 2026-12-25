@@ -2,3 +2,5 @@
 *.png binary
 *.tiff binary
 *.pdf binary
+*.pt binary
+*.zip binary

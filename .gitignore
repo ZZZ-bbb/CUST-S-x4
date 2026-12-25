@@ -21,6 +21,17 @@ node_modules/
 *.safetensors
 *.bin
 *.zip
+# Only the deployed CUST-S models, matched reference, calibration and inference bundle.
+!/runs/x4/compact/compact_x4.pt
+!/runs/x4/sub200/cal8c/initial.pt
+!/runs/x4/sub200/ptv1357/initial.pt
+!/runs/x4/sub200/release/srelease/CUST-Sub200-x4/model.pt
+!/runs/x4/sub200/release/srelease/CUST-Sub200-x4.zip
+!/runs/x4/sub200/seeds/s42/ptv1357/initial.pt
+!/runs/x4/sub200/seeds/s123/ptv1357/initial.pt
+!/runs/x4/sub200/seeds/s2024/ptv1357/initial.pt
+!/runs/x4/sub200/seeds/s3407/ptv1357/initial.pt
+!/runs/x4/sub200/seeds/s8888/ptv1357/initial.pt
 *.tar*
 *.7z
 *.onnx

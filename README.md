@@ -1,5 +1,7 @@
 # CUST-S ×4 超分辨率
 
+**[下载独立推理包（含权重）](runs/x4/sub200/release/srelease/CUST-Sub200-x4.zip)** · [默认 model.pt](runs/x4/sub200/release/srelease/CUST-Sub200-x4/model.pt) · [五个随机种子及参照权重](WEIGHTS.md) · [SHA-256 校验清单](WEIGHTS.sha256)
+
 保留八个主块，缩窄上采样头和前馈网络，在前七块中使用中心卷积与 CP 分解，并调整细化分支和注意力范围。部署模型有 **198,873 个参数**。训练中部分阶段使用原八块模型和 SST-XL+ 的输出提供监督，推理只使用学生网络。
 
 ![本机对照](reports/sota/cust-s-x4-local.png)
@@ -42,7 +44,7 @@ python -B dashboard/server.py --port 8765
 
 第一条命令从 [S 版配置](runs/x4/sub200/selection/sfreeze.json) 在 CPU 上构建未训练网络，验证参数量与输出尺寸。运行服务后可访问[本机看板](http://127.0.0.1:8765/#four)。仓库含看板源码与数值快照，图像对照、下载包和训练现场数据需原工作区支持。历史界面测试脚本在 [.runtime/compact-ui](.runtime/compact-ui)，依赖本地 Chromium 和 Playwright。
 
-[独立推理代码](runs/x4/sub200/release/srelease/CUST-Sub200-x4) 可加载另行提供的授权权重。使用原 S 版时将 model.pt 放在该目录，或在下列命令中用 --model 指向一份种子训练的 ptv1357/initial.pt 文件。输出路径必须尚不存在。
+[独立推理代码](runs/x4/sub200/release/srelease/CUST-Sub200-x4) 默认加载随仓库提供的原 S 版 model.pt。可用 --model 指向[任一随机种子的部署权重](WEIGHTS.md)。在仓库根目录执行以下命令，输出路径必须尚不存在。
 
 ```sh
 python runs/x4/sub200/release/srelease/CUST-Sub200-x4/inference.py input.png output.png --device cuda
@@ -50,7 +52,7 @@ python runs/x4/sub200/release/srelease/CUST-Sub200-x4/inference.py input.png out
 
 ## 训练与完整复测
 
-这是源码与数值记录的快照。未包含图片、教师输出缓存、模型权重、私有环境、访问凭据或可下载推理包。训练需要额外准备原始数据、固定检查点和缓存。请使用独立实验工作区保留原记录，避免把归档的完成标记用作新实验状态。
+仓库包含 CUST-S 发布权重、五个种子的独立权重、八块对照及校准初始权重。图像、第三方预训练权重、教师输出缓存和各阶段训练断点需单独准备。请使用独立实验工作区保留原记录，避免把归档的完成标记用作新实验状态。
 
 1. 数据准备脚本包括 [sr_data.py](tools/sr_data.py) 和 [audit_bicubic.py](tools/audit_bicubic.py)。训练使用 DIV2K 训练集 800 张和去重 Flickr2K 2,591 张，验证用 DIV2K 0801–0900。配对清单放在 datasets/manifests。
 2. 训练入口包括 [单阶段训练](tools/train_x4_sub200.py)、[六阶段复现调度](tools/x4_sub200_seeds.py) 及 [阶段转换](tools/x4_sub200_seed_convert.py)。每个种子更新 249,500 步。完整实验依赖 compact/compact_x4.pt、cal8c/initial.pt、原 S 的 ptv1357/initial.pt、校准与教师缓存等。原始路径和哈希见 [实验协议](runs/x4/sub200/seeds/protocol.json) 与 [阶段说明](runs/x4/sub200/seeds/README.md)。
