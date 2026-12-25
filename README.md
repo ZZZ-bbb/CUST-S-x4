@@ -1,5 +1,7 @@
 # CUST-S ×4 超分辨率
 
+**[下载六阶段训练包 ZIP](training/CUST-S-x4-training.zip)** · [初始化权重与缓存准备说明](training/README.md) · [全部阶段文件校验清单](training/training-files.sha256)
+
 **[下载独立推理包（含权重）](runs/x4/sub200/release/srelease/CUST-Sub200-x4.zip)** · [默认 model.pt](runs/x4/sub200/release/srelease/CUST-Sub200-x4/model.pt) · [五个随机种子及参照权重](WEIGHTS.md) · [SHA-256 校验清单](WEIGHTS.sha256)
 
 保留八个主块，缩窄上采样头和前馈网络，在前七块中使用中心卷积与 CP 分解，并调整细化分支和注意力范围。部署模型有 **198,873 个参数**。训练中部分阶段使用原八块模型和 SST-XL+ 的输出提供监督，推理只使用学生网络。
@@ -52,7 +54,7 @@ python runs/x4/sub200/release/srelease/CUST-Sub200-x4/inference.py input.png out
 
 ## 训练与完整复测
 
-仓库包含 CUST-S 发布权重、五个种子的独立权重、八块对照及校准初始权重。图像、第三方预训练权重、教师输出缓存和各阶段训练断点需单独准备。请使用独立实验工作区保留原记录，避免把归档的完成标记用作新实验状态。
+仓库包含原 S 版及五个种子的阶段交接权重、八块对照、校准权重、筛选模型和所需配置。重新训练时请解压[六阶段训练包](training/CUST-S-x4-training.zip)到空目录，按[准备说明](training/README.md)配置图片、第三方 SST 教师和大容量缓存。包内去掉了各个种子的完成标记，保留冻结的训练协议。逐阶段权重不含任意步的优化器状态。
 
 1. 数据准备脚本包括 [sr_data.py](tools/sr_data.py) 和 [audit_bicubic.py](tools/audit_bicubic.py)。训练使用 DIV2K 训练集 800 张和去重 Flickr2K 2,591 张，验证用 DIV2K 0801–0900。配对清单放在 datasets/manifests。
 2. 训练入口包括 [单阶段训练](tools/train_x4_sub200.py)、[六阶段复现调度](tools/x4_sub200_seeds.py) 及 [阶段转换](tools/x4_sub200_seed_convert.py)。每个种子更新 249,500 步。完整实验依赖 compact/compact_x4.pt、cal8c/initial.pt、原 S 的 ptv1357/initial.pt、校准与教师缓存等。原始路径和哈希见 [实验协议](runs/x4/sub200/seeds/protocol.json) 与 [阶段说明](runs/x4/sub200/seeds/README.md)。

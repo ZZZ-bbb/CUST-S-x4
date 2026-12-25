@@ -1,5 +1,7 @@
 # CUST-S ×4 权重
 
+训练用的 cal8c、compact_x4.pt、ptv1357、model.pt、六个阶段的 EMA 与转换权重可[一次下载](training/CUST-S-x4-training.zip)。[六阶段文件说明](training/README.md)列出了关键路径和缓存准备方法。
+
 **[独立推理包（含代码和默认权重）](runs/x4/sub200/release/srelease/CUST-Sub200-x4.zip)** · [仅下载 model.pt](runs/x4/sub200/release/srelease/CUST-Sub200-x4/model.pt) · [SHA-256 校验清单](WEIGHTS.sha256)
 
 在 GitHub 文件页选择 “Download raw file” 即可下载。解压推理包后进入 CUST-Sub200-x4 目录，按照 [环境说明](runs/x4/sub200/release/srelease/CUST-Sub200-x4/README.md) 安装依赖，用以下命令运行原发布版。输入文件需存在，输出路径需尚未使用。
